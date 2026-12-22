@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Vestiaire. Tout le site tient dans ce fichier. Combinaisons : A Dictionary of Color Combinations, Sanzo Wada ;
+     données (c) 2020 Matt DesLauriers, licence MIT. Police Familjen Grotesk, licence SIL OFL 1.1. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vestiaire</title>
+<meta name="description" content="Mon vestiaire, des tenues et les couleurs qui vont ensemble.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23b98a56' d='M0 0h3v1H0z'/%3E%3Cpath fill='%23232c45' d='M0 1h3v1H0z'/%3E%3Cpath fill='%23b9bbbd' d='M0 2h3v1H0z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400 700;font-display:swap}
+:root{--encre:#25282b;--doux:#5d6368;--trait:#d3d7da;--sol:#e9ecee;--fond:#fff;--marge:clamp(16px,3vw,40px);color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.45 "Familjen Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;line-height:1.2;font-weight:600}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #2b6cb8;outline-offset:2px}
+main:focus{outline:none}
+.doux{color:var(--doux)}
+
+.tete{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;padding:14px var(--marge)}
+.marque{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.tete nav{display:flex;gap:4px;margin:0 -10px}
+.tete nav a{padding:9px 10px;text-decoration:none;color:var(--doux);white-space:nowrap}
+.tete nav a[aria-current]{color:var(--encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+.plein,.vide-bouton{border:0;background:var(--encre);color:#fff;padding:13px 20px;min-height:48px;font-weight:600}
+.plein:hover{background:#000}
+.contour{border:1px solid var(--encre);background:none;padding:11px 18px;min-height:46px;font-weight:600}
+.contour:hover{background:var(--sol)}
+.lien{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+
+/* Tenue : une bande par vêtement, de haut en bas */
+.composer{display:grid;grid-template-columns:232px minmax(0,1fr) 340px;--haut:calc(100vh - 76px)}
+.choisir{height:var(--haut);position:sticky;top:0;overflow-y:auto;padding:16px 16px 24px var(--marge);display:grid;gap:14px;align-content:start;border-top:1px solid var(--trait)}
+.choisir h2{font-size:16px}
+.choisir h2~h2{margin-top:10px}
+.combo{border:0;background:none;padding:0;text-align:left;width:100%;display:grid;gap:6px;font-size:15px;scroll-margin:60px}
+.combo .planche{height:64px}
+.combo[aria-pressed=true] .planche{outline:3px solid var(--encre);outline-offset:3px}
+.combo:hover b{text-decoration:underline;text-underline-offset:3px}
+.attente{background:var(--sol);min-height:var(--haut);display:grid;align-content:center;justify-items:start;gap:14px;padding:40px clamp(20px,5vw,72px)}
+.attente p{max-width:46ch}
+.manque{margin-top:56px}
+.envies{margin-top:28px}
+.groupe h3{font-size:16px;font-weight:400;color:var(--doux);margin:0}
+h3{font-size:18px}
+.bandes{display:flex;flex-direction:column;min-height:calc(100vh - 70px)}
+.bande{display:grid;grid-template-columns:clamp(120px,22vw,270px) minmax(0,1fr);flex:3 1 128px;min-height:128px;color:var(--t);background:var(--c);transition:background-color .35s}
+.bande.manteau,.bande.pantalon,.bande.jean{flex-grow:4}
+.bande.baskets,.bande.chaussures,.bande.bottines,.bande.acc{flex-grow:2;flex-basis:112px;min-height:112px}
+.vue{background:var(--sol);position:relative;overflow:hidden}
+.vue>svg,.vue img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.vue img.coupe{inset:0 5% auto;height:94%;object-position:top}
+.vue img.portee{object-position:bottom;inset:0;width:100%;height:100%;object-fit:cover}
+.bande.vide{--c:#fff;--t:var(--encre);border-bottom:1px solid var(--trait);border-top:1px solid var(--trait);flex-grow:2}
+.contour{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.dire{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,2.4vw,32px)}
+.dire h2{font-size:clamp(19px,2.3vw,30px);letter-spacing:-.015em}
+.dire p{font-size:15px;margin-top:3px}
+.gestes{display:flex;gap:2px;flex:none}
+.gestes button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:inherit}
+.gestes button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.gestes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bande :focus-visible{outline-color:currentColor}
+.cote{padding:24px var(--marge) 32px 28px;display:flex;flex-direction:column;gap:28px}
+.actions{display:grid;gap:10px}
+.choix{display:flex;border:1px solid var(--encre)}
+.choix button{flex:1;border:0;background:none;min-height:44px;padding:8px}
+.choix button+button{border-left:1px solid var(--encre)}
+.choix button[aria-pressed=true]{background:var(--encre);color:#fff}
+
+/* Planche : une combinaison du livre */
+.planche{display:flex;height:112px}
+.planche i{flex:1}
+.planche i.clair{box-shadow:inset 0 0 0 1px var(--trait)}
+.legende{margin-top:12px;display:grid;gap:7px;font-size:15px}
+.legende li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.pastille{width:18px;height:18px;margin-top:2px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.13);display:inline-block}
+.bloc>h2+p{margin-top:6px}
+.bloc .planche{margin-top:14px}
+.gardees{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px;margin-top:12px}
+.gardees li{position:relative}
+.mini{display:flex;flex-direction:column;width:100%;height:96px;border:1px solid var(--trait);padding:0;background:none}
+.mini i{flex:1;display:block}
+.oter{border:0;background:none;width:100%;font-size:14px;padding:6px 0;text-decoration:underline;color:var(--doux)}
+
+/* Autres pages */
+.page{padding:28px var(--marge) 72px}
+.intro{max-width:62ch;margin-top:10px;color:var(--doux)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0;align-items:center}
+.filtres button{border:0;background:none;padding:8px 0;min-height:40px;color:var(--doux)}
+.filtres button[aria-pressed=true]{color:var(--encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.filtres select{padding:9px 10px;border:1px solid var(--encre);background:#fff;border-radius:0;max-width:100%}
+.penderie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:28px 14px}
+.piece{border:0;background:none;padding:0;text-align:left;width:100%;display:block}
+.piece .vue{display:block;aspect-ratio:4/5;border-bottom:10px solid var(--c)}
+.piece:hover .vue{background:#dfe3e6}
+.piece b{display:block;font-weight:600;margin-top:9px}
+.livre{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,44%),1fr));gap:24px 14px}
+.livre .planche{height:120px}
+.groupe{margin-top:26px}
+.nuancier{display:flex;flex-wrap:wrap;margin-top:10px}
+.legende+p{margin-top:14px;font-size:15px}
+.nuancier li{flex:1 0 92px;min-height:104px;padding:10px;font-size:14px;background:var(--c);color:var(--t);display:flex;align-items:flex-end;line-height:1.2}
+.rien{max-width:52ch;padding:48px 0;display:grid;gap:14px;justify-items:start}
+dialog{border:0;padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);color:inherit}
+dialog::backdrop{background:rgb(30 34 38/.55)}
+.detail{display:grid;grid-template-columns:1fr 1fr}
+.detail .vue{min-height:380px;border-right:14px solid var(--c)}
+.detail .corps{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.detail .plein{margin-top:auto}
+.annonce{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--encre);color:#fff;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:5}
+.annonce.la{opacity:1}
+
+@media (max-width:1040px){
+  .composer{grid-template-columns:minmax(0,1fr)}
+  .bandes{min-height:0}
+  .attente{min-height:46vh}
+  .choisir{height:auto;position:static;display:flex;overflow-x:auto;overflow-y:hidden;gap:14px;padding:12px var(--marge) 16px;align-items:flex-end;scroll-padding:var(--marge)}
+  .choisir .combo{flex:0 0 128px}
+  .choisir h2{flex:0 0 auto;width:min-content;min-width:64px;align-self:center}
+  .choisir h2~h2{margin-top:0}
+  .choisir .lien{flex:0 0 120px;align-self:center}
+  .cote{padding:20px var(--marge) 110px}
+  .actions{position:fixed;left:0;right:0;bottom:0;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--trait);padding:10px var(--marge) calc(10px + env(safe-area-inset-bottom));z-index:2}
+  .actions button{padding-inline:8px}
+  .annonce{bottom:88px}
+  .cote>.meteo{order:-1}
+}
+@media (max-width:560px){
+  .tete nav{width:calc(100% + 20px);justify-content:space-between}
+  .tete nav a{padding:9px 8px}
+  .bande{grid-template-columns:112px minmax(0,1fr)}
+  .dire{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:10px 14px}
+  .gestes{margin-left:-11px}
+  .detail{grid-template-columns:1fr}
+  .detail .vue{min-height:240px;border-right:0;border-bottom:12px solid var(--c)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.photo-choix{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.photo-choix label{cursor:pointer;position:relative}
+.photo-choix input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.photo-choix label:focus-within{outline:3px solid #2b6cb8;outline-offset:2px}
+.photo-choix p{font-size:14px;width:100%}
+.annonce{z-index:20}
+.entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+.envoi{margin-top:8px}
+.deux{display:flex;flex-wrap:wrap;gap:8px}
+#formulaire{width:min(820px,calc(100vw - 32px))}
+.ajout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px 28px;padding:26px}
+.ajout.seul{grid-template-columns:minmax(0,1fr);max-width:560px;gap:14px}
+#formulaire:has(.seul){width:min(560px,calc(100vw - 32px))}
+.ajout h2{grid-column:1/-1;font-size:24px}
+.ajout ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.ajout label,.ajout fieldset{display:grid;gap:5px;font-weight:600}
+.ajout fieldset{border:0;margin:0;padding:0;min-width:0}
+.ajout legend{padding:0;margin-bottom:5px}
+.ajout input:not([type=checkbox],[type=color],[type=file]),.ajout select{width:100%;min-height:46px;border:1px solid var(--encre);border-radius:0;background:#fff;padding:9px 11px;font-family:inherit;font-size:16px;font-weight:400}
+.champs{display:grid;gap:16px;align-content:start}
+.depot{position:relative;align-content:start;justify-items:center;text-align:center;cursor:pointer}
+.depot .vue{width:100%;aspect-ratio:4/5}
+.depot .doux{font-weight:400;font-size:14px}
+.depot .lien{text-decoration:underline;padding-bottom:0}
+.depot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.depot:focus-within{outline:3px solid #2b6cb8;outline-offset:2px}
+.teintes,#f-teintes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.teintes button,.teintes input{width:44px;height:44px;padding:0;border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgb(0 0 0/.2);cursor:pointer}
+.teintes button[aria-pressed=true]{outline:3px solid var(--encre);outline-offset:2px}
+.ajout .libre{display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer}
+.teintes input::-webkit-color-swatch-wrapper{padding:0}.teintes input::-webkit-color-swatch{border:0;border-radius:0}
+.cases{display:flex;flex-wrap:wrap;gap:4px 20px}
+.cases label,.ajout .case{display:flex;align-items:center;gap:9px;font-weight:400;min-height:40px}
+.ajout [type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--encre)}
+.erreur{color:#a3201c}.erreur:empty{display:none}
+.fin{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.plein:disabled{opacity:.55;cursor:default}
+@media (max-width:640px){.ajout{grid-template-columns:minmax(0,1fr);padding:20px}.depot .vue{aspect-ratio:auto;height:200px}}
+.tete .compte{padding:7px 14px;min-height:42px}
+.tete .compte[hidden]{display:none}
+.tete nav{margin-left:auto}
+.marque+nav+.compte{margin-left:12px}
+@media (max-width:560px){.tete{position:relative}.tete .compte{position:absolute;right:var(--marge);top:8px}.tete nav{margin-left:-10px;margin-top:6px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="#tenue">Vestiaire</a>
+  <nav aria-label="Pages">
+    <a href="#tenue">Tenue</a><a href="#pieces">Mes pièces</a><a href="#envies">Coups de cœur</a><a href="#couleurs">Couleurs</a>
+  </nav>
+  <button class="contour compte" id="bouton-compte" data-geste="compte" hidden>Se connecter</button>
+</header>
+<main id="page" tabindex="-1"></main>
+<dialog id="fiche" aria-label="Détail de la pièce"></dialog>
+<dialog id="formulaire" aria-label="Formulaire"></dialog>
+<div id="annonce" class="annonce" role="status"></div>
+<noscript>Ce site a besoin de JavaScript.</noscript>
+<script>
+/* Couleurs et combinaisons d'apres "A Dictionary of Color Combinations" (Sanzo Wada).
+   Donnees : github.com/mattdesl/dictionary-of-colour-combinations, licence MIT, (c) 2020 Matt DesLauriers.
+   n = nom, h = couleur ecran, c = numeros des combinaisons */
+window.LIVRE = [
+{"n":"Hermosa Pink","h":"#f9c1ce","c":[176,227,273]},
+{"n":"Corinthian Pink","h":"#f8b6ba","c":[27,43,87,97,128,169,174,206,246,254,264,342]},
+{"n":"Cameo Pink","h":"#e0b3b6","c":[101,105,116,120,165,231]},
+{"n":"Fawn","h":"#d1b0a7","c":[18,125,308]},
+{"n":"Light Brown Drab","h":"#b59392","c":[35,68,185,191,223,239,244,268,285,321]},
+{"n":"Coral Red","h":"#f58e84","c":[92,123,320,332]},
+{"n":"Fresh Color","h":"#f6917e","c":[240]},
+{"n":"Grenadine Pink","h":"#f48067","c":[6,21,112,166,193,201,230,300,315,341]},
+{"n":"Eosine Pink","h":"#f37f94","c":[34,59,90,108,134,153,197,242,248,276,287,314,327,336]},
+{"n":"Spinel Red","h":"#f27291","c":[14,147,165,184,195,224,277]},
+{"n":"Old Rose","h":"#d46d7a","c":[55,162,260,265]},
+{"n":"Eugenia Red | A","h":"#e2625e","c":[284]},
+{"n":"Eugenia Red | B","h":"#da525d","c":[17,77,252,262,270,280,282,325]},
+{"n":"Raw Sienna","h":"#bb7125","c":[3,13,33,70,86,130,131,182,243,247,252,255,268,269,279,293,298,319,327]},
+{"n":"Vinaceous Tawny","h":"#c56127","c":[40,85,244]},
+{"n":"Jasper Red","h":"#eb5324","c":[155,194,216,219]},
+{"n":"Spectrum Red","h":"#e31f26","c":[257,266,301,322]},
+{"n":"Red Orange","h":"#dd4027","c":[31,164,179,241,264]},
+{"n":"Etruscan Red","h":"#c55347","c":[25,47,97,137,152,185,275]},
+{"n":"Burnt Sienna","h":"#ae5224","c":[198,242,263,285,286,297,312,333,343]},
+{"n":"Ochre Red","h":"#ab544d","c":[199,283]},
+{"n":"Scarlet","h":"#cb2f43","c":[136,308,332]},
+{"n":"Carmine","h":"#cc1236","c":[39,117,122,154,225,232,307,313]},
+{"n":"Indian Lake","h":"#c53c69","c":[299,331]},
+{"n":"Rosolanc Purple","h":"#b73f74","c":[48,144,170,204,277,346]},
+{"n":"Pomegranite Purple","h":"#b71f57","c":[220,271]},
+{"n":"Hydrangea Red","h":"#a94151","c":[142]},
+{"n":"Brick Red","h":"#a84222","c":[37,108,246,322,328]},
+{"n":"Carmine Red","h":"#a62c37","c":[35,51,104,130,181,200,221,228,233,237,245,338]},
+{"n":"Pompeian Red","h":"#ab2439","c":[30,71,120,212,311,324]},
+{"n":"Red","h":"#a72144","c":[251,261]},
+{"n":"Brown","h":"#7c4226","c":[110,121,145,161]},
+{"n":"Hay's Russet","h":"#793327","c":[58,82,95,152,186,231,249,304,314,336,345]},
+{"n":"Vandyke Red","h":"#82241f","c":[16,133,147,316,335]},
+{"n":"Pansy Purple","h":"#7d133a","c":[157,273]},
+{"n":"Pale Burnt Lake","h":"#802626","c":[124,171,177,205,217,258,269,283]},
+{"n":"Violet Red","h":"#642d5e","c":[9]},
+{"n":"Vistoris Lake","h":"#6d4145","c":[63,91,165,226,290,337]},
+{"n":"Sulpher Yellow","h":"#f5ecc2","c":[52,72,80,104,132,135,151,208,246,254,270,294,296,310,315,320,321,326]},
+{"n":"Pale Lemon Yellow","h":"#ffefae","c":[3,31,60,76,99,109,111,169,185,195,203,228,241,261,272,281,290,292,336]},
+{"n":"Naples Yellow","h":"#fbe6a0","c":[14,115,166,193,303,325]},
+{"n":"Ivory Buff","h":"#ebd3a2","c":[11,50,94,102,126,178,184,190,209,214,235,243,262,266,301,343]},
+{"n":"Seashell Pink","h":"#fdd4bd","c":[45,84,88,113,150,176,194,276,334]},
+{"n":"Light Pinkish Cinnamon","h":"#fcc79b","c":[317]},
+{"n":"Pinkish Cinnamon","h":"#eeb480","c":[78,161,175,232,258,263,292,305,310]},
+{"n":"Cinnamon Buff","h":"#fdc57e","c":[23,127,137,180,210,234,246,323,344]},
+{"n":"Cream Yellow","h":"#fdbf68","c":[122,192,215,226,267,278,294,295,300,302,304,311,329,342]},
+{"n":"Golden Yellow","h":"#f3a257","c":[26,81,132,138,140,179,206,229,309,315]},
+{"n":"Vinaceous Cinnamon","h":"#eea78c","c":[203,205,213,256,260,279,299]},
+{"n":"Ochraceous Salmon","h":"#d8a37b","c":[32,71,121,186,217,220,223,238,296,339]},
+{"n":"Isabella Color","h":"#c5a56e","c":[4,12,241,292]},
+{"n":"Maple","h":"#c59f6b","c":[282]},
+{"n":"Olive Buff","h":"#c1c494","c":[83,175,200,330,348]},
+{"n":"Ecru","h":"#c2ae93","c":[167,249,275,279,292,302,317,327]},
+{"n":"Yellow","h":"#fff200","c":[22,62,68,154,240,251,295,313]},
+{"n":"Lemon Yellow","h":"#f8ed43","c":[45,123,138,158,168,173,189,210,253,259,289,298,306,317,333]},
+{"n":"Apricot Yellow","h":"#ffdd00","c":[107,129,163,198,213,247,265,284,305,319]},
+{"n":"Pyrite Yellow","h":"#cab356","c":[239,250,255,287]},
+{"n":"Olive Ocher","h":"#d6b43e","c":[66,148,149,156,157,249,278]},
+{"n":"Yellow Ocher","h":"#e2b540","c":[42,96,118,124,126,191,222,325]},
+{"n":"Orange Yellow","h":"#fcb315","c":[114,148,153,164,170,257,286,338]},
+{"n":"Yellow Orange","h":"#f99d1b","c":[2,53,89,151,171,209,222,235,267,288,297,312,319,335]},
+{"n":"Apricot Orange","h":"#f68c50","c":[211,253,309,328]},
+{"n":"Orange","h":"#f37420","c":[7,46,141,144,149,256,272]},
+{"n":"Peach Red","h":"#f15a30","c":[115,250,274,285,298,303,326,340]},
+{"n":"English Red","h":"#d96629","c":[1,131,190,308,339]},
+{"n":"Cinnamon Rufous","h":"#c27544","c":[8,10,103,158,172,204,206]},
+{"n":"Orange Rufous","h":"#c16b27","c":[91,102,222]},
+{"n":"Sulphine Yellow","h":"#c19f2c","c":[36,65,142,160,252]},
+{"n":"Khaki","h":"#bc892b","c":[129,146,159,236,248]},
+{"n":"Citron Yellow","h":"#b2b73e","c":[40,87,145,150,153,196,305,323]},
+{"n":"Citrine","h":"#b09f36","c":[59,93,132,133,262]},
+{"n":"Buffy Citrine","h":"#96874d","c":[100,177,233]},
+{"n":"Dark Citrine","h":"#8b835b","c":[10,41,274,304]},
+{"n":"Light Grayish Olive","h":"#848061","c":[107,184]},
+{"n":"Krongbergs Green","h":"#84875e","c":[29]},
+{"n":"Olive","h":"#837e31","c":[96,201,254,258,277,310,334]},
+{"n":"Orange Citrine","h":"#986f2d","c":[212,342]},
+{"n":"Sudan Brown","h":"#a36752","c":[207,214,273]},
+{"n":"Olive Green","h":"#6b7140","c":[66,243,270,297]},
+{"n":"Light Brownish Olive","h":"#806e4b","c":[199,318]},
+{"n":"Deep Grayish Olive","h":"#635a3a","c":[146,343]},
+{"n":"Pale Raw Umber","h":"#71502f","c":[26,73,160,234,296]},
+{"n":"Sepia","h":"#644b1e","c":[24,288]},
+{"n":"Madder Brown","h":"#762c19","c":[28,79,98,173,237,275,323]},
+{"n":"Mars Brown Tobacco","h":"#653514","c":[19]},
+{"n":"Vandyke Brown","h":"#4b3317","c":[110,113,118,182,192,328]},
+{"n":"Turquoise Green","h":"#b5decc","c":[36,74,147,163,173,202,223,230,263,272,285,293,300,305,317,346]},
+{"n":"Glaucous Green","h":"#b4cdc2","c":[7,150,171,207,239,260]},
+{"n":"Dark Greenish Glaucous","h":"#b7c2a9","c":[264,311]},
+{"n":"Yellow Green","h":"#afd472","c":[111,141,276,326,334]},
+{"n":"Light Green Yellow","h":"#c7d14f","c":[61,289,291,311,346]},
+{"n":"Night Green","h":"#87c540","c":[19,32,158,326]},
+{"n":"Olive Yellow","h":"#a6a159","c":[124,211,265,347]},
+{"n":"Artemesia Green","h":"#709390","c":[293,312]},
+{"n":"Andover Green","h":"#6d7e77","c":[244,346]},
+{"n":"Rainette Green","h":"#8fa071","c":[73,162,188,266,301]},
+{"n":"Chromium Green","h":"#719470","c":[105,200,219,283]},
+{"n":"Pistachio Green","h":"#648f7b","c":[127,137]},
+{"n":"Sea Green","h":"#00b49b","c":[17,21,58,86,133,250,260,284,291,340,347]},
+{"n":"Benzol Green","h":"#00978d","c":[15,54,92,122,155,247,266,267,281,304,306]},
+{"n":"Light Porcelain Green","h":"#00908a","c":[44,193,328]},
+{"n":"Green","h":"#489b6e","c":[198,216,293]},
+{"n":"Dull Viridian Green","h":"#009465","c":[136,256,306,316]},
+{"n":"Oil Green","h":"#819238","c":[245,299,320]},
+{"n":"Diamine Green","h":"#1a7444","c":[38,146,217,242,251,313]},
+{"n":"Cossack Green","h":"#437742","c":[5,135,262,270,278,294,319,341,348]},
+{"n":"Lincoln Green","h":"#555832","c":[70,121,203,210,280,290]},
+{"n":"Blackish Olive","h":"#42533e","c":[109,318,336]},
+{"n":"Deep Slate Olive","h":"#253122","c":[189,229,268,303,310,321,332,341,342,348]},
+{"n":"Nile Blue","h":"#bce4e5","c":[25,250,268,302,306,330,345]},
+{"n":"Pale King's Blue","h":"#a7d4e4","c":[16,49,72,75,167,196,213,234,287]},
+{"n":"Light Glaucous Blue","h":"#a5c8d1","c":[54,93,119,152,178,204,227,320,339,341]},
+{"n":"Salvia Blue","h":"#97acc8","c":[29,129,135,139,142,188,209,212,237,272,294,321,330]},
+{"n":"Cobalt Green","h":"#96d1aa","c":[156,188,201,202,230,271,281,282,290,291,308,333]},
+{"n":"Calamine BLue","h":"#78cdd0","c":[20,41,65,159,176,255,261,287,291,300]},
+{"n":"Venice Green","h":"#62c6bf","c":[78,128,138,189,283,345]},
+{"n":"Cerulian Blue","h":"#0093a5","c":[1,63,99,125,148,227,240,264]},
+{"n":"Peacock Blue","h":"#00939b","c":[131,286]},
+{"n":"Green Blue","h":"#099197","c":[12,74,79,178,208,252,259,271,330]},
+{"n":"Olympic Blue","h":"#5a82b3","c":[44,67,157,194,231,274,324]},
+{"n":"Blue","h":"#006eb8","c":[49,51,88,143,154,186,191,215,257,267,295,333]},
+{"n":"Antwarp Blue","h":"#007190","c":[85,106,114,140,163,172,208,244,258,281,299,302,334]},
+{"n":"Helvetia Blue","h":"#005b8d","c":[39,48,161,187,218,259,312,347]},
+{"n":"Dark Medici Blue","h":"#547076","c":[160,224,241,249]},
+{"n":"Dusky Green","h":"#004f46","c":[94,219,225,278,284,318,332,338]},
+{"n":"Deep Lyons Blue","h":"#1c4286","c":[22,38,101,126,179,199,236,247,314,344]},
+{"n":"Violet Blue","h":"#40456a","c":[75,83,89,98,125,233,286,289,297,309,339]},
+{"n":"Vandar Poel's Blue","h":"#064f6e","c":[5,77,151,167,168,309,343]},
+{"n":"Dark Tyrian Blue","h":"#12354e","c":[2,60,67,119,141,245,279]},
+{"n":"Dull Violet Black","h":"#1e0e3f","c":[95,106,145,265,277,289,295,331]},
+{"n":"Deep Indigo","h":"#051230","c":[6,28,139,155,182,211,232]},
+{"n":"Deep Slate Green","h":"#112f2c","c":[84,149,166,271,318,325]},
+{"n":"Grayish Lavender - A","h":"#b5b1d8","c":[8,15,159,177,218,248,307]},
+{"n":"Grayish Lavender - B","h":"#c0a9b3","c":[47,56,174,187,235,327,329,338]},
+{"n":"Laelia Pink","h":"#ca92a8","c":[20,254,280,337]},
+{"n":"Lilac","h":"#b984af","c":[143,162,282,347]},
+{"n":"Eupatorium Purple","h":"#bf5892","c":[215,315,322]},
+{"n":"Light Mauve","h":"#9a72aa","c":[23,80,128,134,180,274,331]},
+{"n":"Aconite Violet","h":"#a36aa5","c":[43,64,90,187,220,257,269,301,307,324,344]},
+{"n":"Dull Blue Violet","h":"#80719e","c":[9,100]},
+{"n":"Dark Soft Violet","h":"#66629c","c":[64,127,197]},
+{"n":"Blue Violet","h":"#6450a1","c":[116,175,196,322,345]},
+{"n":"Purple Drab","h":"#84565b","c":[236]},
+{"n":"Deep Violet / Plumbeous","h":"#70727c","c":[183,192,218]},
+{"n":"Veronia Purple","h":"#8c4c62","c":[13,24,168,183]},
+{"n":"Dark Slate Purple","h":"#704357","c":[225,248]},
+{"n":"Taupe Brown","h":"#7a4456","c":[57,123,174,224,275,280,288]},
+{"n":"Violet Carmine","h":"#713b4c","c":[337]},
+{"n":"Violet","h":"#4f4086","c":[42,56,130,156,164,181,205,214,226,316,331,335]},
+{"n":"Red Violet","h":"#59256a","c":[4,37,134,136,170,172,183,316]},
+{"n":"Cotinga Purple","h":"#501345","c":[61,181,238,253,307,329,348]},
+{"n":"Dusky Madder Violet","h":"#4e1d4c","c":[18,50,53,82,103,314]},
+{"n":"White","h":"#ffffff","c":[55]},
+{"n":"Neutral Gray","h":"#b6bfc1","c":[34,139,180,195,197,221,228,229,273,303,324,340]},
+{"n":"Mineral Gray","h":"#a2b0ad","c":[11,30]},
+{"n":"Warm Gray","h":"#a1a39a","c":[69,76,81,143,169,238,259,261]},
+{"n":"Slate Color","h":"#34454c","c":[27,33,57,140,202,243,245,251,253,263,296,329,335]},
+{"n":"Black","h":"#111314","c":[46,52,62,69,112,117,144,190,207,216,221,242,255,256,269,276,288,298,313,323,337,340,344]}
+];
+</script>
+<script>
+/* Réglages du site */
+window.REGLAGES = {
+  // hex = ta palette ; tissu = la même couleur telle qu'on la trouve en vêtement, souvent moins vive qu'à l'écran.
+  // Les combinaisons du livre faites de ces couleurs passent en premier.
+  couleursPrincipales: [
+    { nom: "Anthracite", hex: "#333333" },
+    { nom: "Marron foncé", hex: "#3d2b1f" },
+    { nom: "Olive", hex: "#556b2f" },
+    { nom: "Crème", hex: "#fffdd0", tissu: "#f1e9cf" },
+    { nom: "Bleu marine", hex: "#000080", tissu: "#1f2a4a" },
+  ],
+  couleursSecondaires: [
+    { nom: "Rouille", hex: "#b7410e", tissu: "#a8461c" },
+    { nom: "Moutarde", hex: "#e1ad01", tissu: "#d3a21a" },
+    { nom: "Bleu canard", hex: "#008080", tissu: "#17696c" },
+    { nom: "Vert sapin", hex: "#0b4422" },
+  ],
+};
+</script>
+<script>
+/* Vide : tu ajoutes tes pièces depuis le site. Tu peux aussi en écrire ici à la main, un bloc par pièce.
+   type    : tshirt, polo, chemise, pull, sweat, gilet, veste, manteau, pantalon, jean, short,
+             baskets, chaussures, bottines, bonnet, casquette, echarpe, sac
+   hex     : couleur dominante, relevée sur la photo
+   meteo   : froid, doux, chaud (une ou plusieurs)
+   motif   : true si la pièce est rayée, à carreaux, imprimée
+   photo   : "photos/nom-du-fichier.webp", de préférence détourée (sinon le site dessine la pièce)
+   coupeHaut  : true si le haut du vêtement est coupé sur la photo : elle se cale alors sous la pièce du dessus
+   photoFiche : facultatif, autre photo à montrer dans la fiche (portée, par exemple)
+   lien    : page de l'article
+   note    : facultatif, affiché dans la fiche                                                    */
+window.VETEMENTS = [];
+</script>
+<script src="ajouts.js"></script>
+<script src="compte-config.js"></script>
+<script>
+"use strict";
+/* ---------- Données ---------- */
+const LIVRE = window.LIVRE, REGLAGES = window.REGLAGES || {}, PIECES = [], SOUHAITS = []; // remplies par ajout.js : ce que tu as, et tes coups de cœur
+const PRINCIPALES = REGLAGES.couleursPrincipales || [], SECONDAIRES = REGLAGES.couleursSecondaires || [];
+const PLACES = {
+  veste: { nom: "Veste ou manteau", ajouter: "Ajouter une veste ou un manteau", types: ["veste", "manteau"] },
+  pull: { nom: "Pull", ajouter: "Ajouter un pull", types: ["pull", "sweat", "gilet"] },
+  haut: { nom: "Haut", types: ["tshirt", "polo", "chemise"] },
+  bas: { nom: "Bas", types: ["pantalon", "jean", "short"] },
+  chaussures: { nom: "Chaussures", types: ["baskets", "chaussures", "bottines"] },
+  accessoire: { nom: "Accessoires", ajouter: "Ajouter un accessoire", types: ["bonnet", "casquette", "echarpe", "sac"] },
+};
+const ORDRE = Object.keys(PLACES);
+const FACULTATIF = ["veste", "pull", "accessoire"];
+const placeDe = t => ORDRE.find(p => PLACES[p].types.includes(t));
+const METEO = { froid: { nom: "Froid", places: ["veste", "pull"] }, doux: { nom: "Doux", places: ["veste"] }, chaud: { nom: "Chaud", places: [] } };
+
+/* ---------- Couleurs ---------- */
+const labs = new Map();
+function lab(hex) {
+  if (labs.has(hex)) return labs.get(hex);
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  const f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const x = f((c[0] * .4124 + c[1] * .3576 + c[2] * .1805) / .95047), y = f(c[0] * .2126 + c[1] * .7152 + c[2] * .0722), z = f((c[0] * .0193 + c[1] * .1192 + c[2] * .9505) / 1.08883);
+  const r = [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  labs.set(hex, r); return r;
+}
+/* Écart perçu entre deux couleurs (CIEDE2000) : 0 = identiques, plus de 11 = nettement différentes */
+function ecart(h1, h2) {
+  const [L1, a1, b1] = lab(h1), [L2, a2, b2] = lab(h2), rad = Math.PI / 180;
+  const cm = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2, g = .5 * (1 - Math.sqrt(cm ** 7 / (cm ** 7 + 25 ** 7)));
+  const A1 = a1 * (1 + g), A2 = a2 * (1 + g), C1 = Math.hypot(A1, b1), C2 = Math.hypot(A2, b2);
+  const ang = (b, a) => (b || a) ? (Math.atan2(b, a) / rad + 360) % 360 : 0, t1 = ang(b1, A1), t2 = ang(b2, A2);
+  let dt = t2 - t1; if (C1 * C2 === 0) dt = 0; else if (dt > 180) dt -= 360; else if (dt < -180) dt += 360;
+  const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin(dt / 2 * rad), Lm = (L1 + L2) / 2, Cm = (C1 + C2) / 2;
+  let tm = t1 + t2; if (C1 * C2 !== 0) tm = Math.abs(t1 - t2) <= 180 ? tm / 2 : tm < 360 ? tm / 2 + 180 : tm / 2 - 180;
+  const T = 1 - .17 * Math.cos((tm - 30) * rad) + .24 * Math.cos(2 * tm * rad) + .32 * Math.cos((3 * tm + 6) * rad) - .2 * Math.cos((4 * tm - 63) * rad);
+  const sL = 1 + .015 * (Lm - 50) ** 2 / Math.sqrt(20 + (Lm - 50) ** 2), sC = 1 + .045 * Cm, sH = 1 + .015 * Cm * T;
+  const rt = -Math.sin(60 * Math.exp(-(((tm - 275) / 25) ** 2)) * rad) * 2 * Math.sqrt(Cm ** 7 / (Cm ** 7 + 25 ** 7));
+  return Math.sqrt((dL / sL) ** 2 + (dC / sC) ** 2 + (dH / sH) ** 2 + rt * (dC / sC) * (dH / sH));
+}
+/* Noir, blanc, gris et bleu nuit presque noir (un jean brut) vont avec tout */
+const neutre = hex => { const [L, a, b] = lab(hex), c = Math.hypot(a, b); return c < 6 || (L > 93 && c < 9) || (L < 22 && c < 11); };
+/* 2 = couleur principale, 1 = secondaire, 0 = autre */
+const dansPalette = (l, hex) => l.some(c => neutre(c.hex) === neutre(hex) && (ecart(c.hex, hex) < 12 || (c.tissu && ecart(c.tissu, hex) < 12)));
+const rangCouleur = hex => dansPalette(PRINCIPALES, hex) ? 2 : dansPalette(SECONDAIRES, hex) ? 1 : 0;
+const chroma = hex => Math.hypot(lab(hex)[1], lab(hex)[2]);
+/* Un gris ne remplace pas une vraie couleur, et inversement */
+const memeFamille = (h, livre) => neutre(h) ? chroma(livre) < 11 : chroma(livre) >= 6;
+const encre = hex => lab(hex)[0] > 56 ? "#1b1d1f" : "#ffffff";
+
+/* ---------- Combinaisons du livre ---------- */
+const SEUIL = 11;
+const COMBOS = {};
+LIVRE.forEach((c, i) => c.c.forEach(n => (COMBOS[n] = COMBOS[n] || []).push(i)));
+const NUMEROS = Object.keys(COMBOS).map(Number).sort((a, b) => a - b);
+const proches = new Map(); // couleur d'un vêtement -> { numéro : [[couleur du livre, écart], …] }
+function voisines(hex) {
+  if (proches.has(hex)) return proches.get(hex);
+  const r = {};
+  LIVRE.forEach((c, i) => { const d = ecart(hex, c.h); if (d <= SEUIL && memeFamille(hex, c.h)) c.c.forEach(n => (r[n] = r[n] || []).push([i, d])); });
+  proches.set(hex, r); return r;
+}
+/* Associe chaque couleur portée à une couleur différente de la combinaison */
+function associer(couleurs, n, pris = []) {
+  if (!couleurs.length) return { d: 0, max: 0, liens: [] };
+  let mieux = null;
+  for (const [i, d] of voisines(couleurs[0])[n] || []) {
+    if (pris.includes(i)) continue;
+    const s = associer(couleurs.slice(1), n, [...pris, i]);
+    if (s && (!mieux || s.d + d < mieux.d)) mieux = { d: s.d + d, max: Math.max(s.max, d), liens: [{ hex: couleurs[0], i }, ...s.liens] };
+  }
+  return mieux;
+}
+const avis = new Map();
+function juger(hexes) {
+  const uniques = [];
+  [...new Set(hexes)].sort().forEach(h => { if (!uniques.some(u => ecart(u, h) < 7)) uniques.push(h); });
+  const cle = uniques.join();
+  if (avis.has(cle)) return avis.get(cle);
+  const vives = uniques.filter(h => !neutre(h)), calmes = uniques.filter(neutre);
+  let r;
+  if (!vives.length) r = { sorte: "neutre", note: .55 };
+  else {
+    let mieux = null;
+    for (const n of Object.keys(voisines(vives[0]))) {
+      const a = associer(vives, n); if (!a) continue;
+      const liens = [...a.liens];
+      calmes.forEach(h => { const v = (voisines(h)[n] || []).filter(([i]) => !liens.some(l => l.i === i)).sort((x, y) => x[1] - y[1])[0]; if (v) liens.push({ hex: h, i: v[0] }); });
+      const cout = a.max + a.d / vives.length * .5 - 4 * (liens.length - vives.length) + 1.5 * (COMBOS[n].length - liens.length);
+      if (!mieux || cout < mieux.cout) mieux = { cout, n: +n, liens, max: a.max };
+    }
+    if (!mieux) r = vives.length === 1 ? { sorte: "accent", note: .6 } : { sorte: "hors", note: .12 };
+    else if (mieux.liens.length < 2) r = { sorte: "accent", note: .64, ...mieux };
+    else r = { sorte: "livre", note: Math.min(1, .97 - mieux.cout / 90), ...mieux };
+  }
+  avis.set(cle, r); return r;
+}
+
+/* ---------- Composition ---------- */
+const memoire = new Map(); // si le navigateur bloque l'enregistrement, on retient au moins jusqu'à la fermeture
+const lire = (k, d) => { if (memoire.has(k)) return memoire.get(k); try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); memoire.delete(k); return true; } catch { memoire.set(k, v); return false; } };
+const mois = new Date().getMonth();
+const etat = {
+  meteo: [10, 11, 0, 1, 2].includes(mois) ? "froid" : [5, 6, 7].includes(mois) ? "chaud" : "doux",
+  combo: lire("vestiaire-combo", null), tenue: {}, propositions: [], rang: 0, piece: null,
+  filtre: "tout", liste: "miennes", couleur: "", gardees: lire("vestiaire-tenues", []),
+};
+const trouver = id => [...PIECES, ...SOUHAITS].find(v => v.id === id);
+
+/* Combinaisons classées : d'abord celles faites de tes couleurs */
+const PALETTE = [...PRINCIPALES, ...SECONDAIRES];
+const poids = hex => [neutre(hex) ? .5 : 0, .8, 1][rangCouleur(hex)];
+const RELATION = Object.fromEntries(NUMEROS.map(n => { const p = COMBOS[n].map(i => poids(LIVRE[i].h)); return [n, { note: p.reduce((a, b) => a + b, 0) / p.length, toutes: p.every(Boolean) }]; }));
+const CLASSEES = [...NUMEROS].sort((a, b) => RELATION[b].toutes - RELATION[a].toutes || RELATION[b].note - RELATION[a].note || a - b);
+
+/* Un vêtement peut-il jouer une couleur du livre ? Oui si elles sont proches, ou si les deux
+   correspondent à la même couleur de ta palette. Renvoie l'écart, ou null. */
+const accords = new Map();
+function accord(hex, i) {
+  const k = hex + i; if (accords.has(k)) return accords.get(k);
+  const l = LIVRE[i].h, d = ecart(hex, l);
+  const r = d <= SEUIL && memeFamille(hex, l) ? d : PALETTE.some(c => dansPalette([c], hex) && dansPalette([c], l)) ? Math.max(d, 10) : null;
+  accords.set(k, r); return r;
+}
+const possede = i => PIECES.some(v => accord(v.hex, i) !== null);
+const couverture = n => COMBOS[n].filter(possede).length;
+
+/* ---------- Tenues pour une combinaison ---------- */
+function pourPlace(p) {
+  const tout = PIECES.filter(v => placeDe(v.type) === p), bons = tout.filter(v => !v.meteo || v.meteo.includes(etat.meteo));
+  return bons.length || FACULTATIF.includes(p) ? bons : tout;
+}
+/* Pièces qui respectent la combinaison à cette place : une de ses couleurs, ou un neutre */
+function permises(p, n) {
+  return pourPlace(p).map(v => {
+    const c = COMBOS[n].map((i, k) => [k, accord(v.hex, i)]).filter(x => x[1] !== null).sort((a, b) => a[1] - b[1])[0];
+    return c ? { v, k: c[0], d: c[1] } : neutre(v.hex) ? { v, k: -1, d: 0 } : null;
+  }).filter(Boolean);
+}
+function noterTenue(t) { // t : { place: { v, k, d } }
+  const l = Object.entries(t).filter(x => x[1]), vues = new Set(); let s = 0;
+  for (const [p, x] of l) {
+    if (x.k >= 0 && !vues.has(x.k)) { vues.add(x.k); s += 2.2; } else if (x.k >= 0) s -= .15;
+    s -= x.d / 40; s += .05 * rangCouleur(x.v.hex);
+    if (!FACULTATIF.includes(p)) s += 1.5; else s += METEO[etat.meteo].places.includes(p) ? .5 : -.7;
+  }
+  const motifs = l.filter(x => x[1].v.motif).length; return s - (motifs > 1 ? motifs - 1 : 0);
+}
+const empreinte = t => ORDRE.map(p => t[p] ? t[p].id : "").join("|");
+function proposer(n) {
+  const listes = ORDRE.map(p => {
+    let l = permises(p, n); if (etat.piece && placeDe(etat.piece.type) === p) { l = l.filter(x => x.v.id === etat.piece.id); if (!l.length) l = [{ v: etat.piece, k: -1, d: 12 }]; return l; }
+    return FACULTATIF.includes(p) || !l.length ? [...l, null] : l;
+  });
+  const total = listes.reduce((a, l) => a * l.length, 1), vues = new Map();
+  for (let e = 0; e < Math.min(total, 6000); e++) {
+    let q = e; const t = {};
+    listes.forEach((l, i) => { const x = total <= 6000 ? l[q % l.length] : l[Math.random() * l.length | 0]; q = Math.floor(q / l.length); if (x) t[ORDRE[i]] = x; });
+    if (!Object.values(t).some(x => x.k >= 0)) continue; // il faut au moins une couleur de la combinaison
+    vues.set(ORDRE.map(p => t[p]?.v.id || "").join("|"), [t, noterTenue(t)]);
+  }
+  // les meilleures d'abord, en évitant de montrer dix fois presque la même
+  const reste = [...vues.values()].sort((a, b) => b[1] - a[1]).slice(0, 250), choix = [];
+  while (reste.length && choix.length < 12) {
+    let m = 0, top = -99;
+    reste.forEach(([t, s], i) => { const pareil = Math.max(0, ...choix.slice(-3).map(c => ORDRE.filter(p => t[p] && c[p]?.id === t[p].v.id).length)); const x = s - .35 * pareil; if (x > top) { top = x; m = i; } });
+    choix.push(Object.fromEntries(Object.entries(reste.splice(m, 1)[0][0]).map(([p, x]) => [p, x.v])));
+  }
+  return choix;
+}
+/* La mieux couverte par ton vestiaire, à météo donnée ; à égalité, la plus proche de tes couleurs */
+function meilleure() {
+  const l = CLASSEES.map(n => [n, new Set(ORDRE.flatMap(p => permises(p, n)).map(x => x.k).filter(k => k >= 0)).size]).filter(x => x[1]);
+  return l.map(([n, c]) => [n, c / COMBOS[n].length + RELATION[n].note * .6 + c * .05]).sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+function composer() { // recalcule les propositions pour la combinaison choisie
+  if (!COMBOS[lire("vestiaire-combo", null)]) etat.combo = meilleure() ?? CLASSEES[0]; // tant que tu n'as rien choisi
+  etat.piece = etat.piece && PIECES.find(v => v.id === etat.piece.id) || null;
+  etat.propositions = proposer(etat.combo); etat.rang = 0; etat.tenue = { ...(etat.propositions[0] || {}) };
+}
+function choisirCombo(n) { etat.combo = +n; ecrire("vestiaire-combo", +n); composer(); }
+function changer(p, sens) {
+  const l = permises(p, etat.combo).sort((a, b) => (b.k >= 0) - (a.k >= 0) || a.d - b.d || a.v.id.localeCompare(b.v.id)).map(x => x.v);
+  if (l.length < 2) return dire("Pas d'autre pièce qui aille avec cette combinaison.");
+  etat.tenue[p] = l[(l.findIndex(v => v.id === etat.tenue[p]?.id) + sens + l.length) % l.length];
+}
+/* La combinaison qui met le mieux une pièce en valeur, avec ce que tu as */
+function comboPour(v) {
+  const l = CLASSEES.filter(n => neutre(v.hex) ? couverture(n) : COMBOS[n].some(i => accord(v.hex, i) !== null));
+  return l.map(n => [n, couverture(n) / COMBOS[n].length * 2 + RELATION[n].note]).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/* ---------- Dessins ---------- */
+const FORMES = {
+  tshirt: ["M36 14 14 25 4 47l14 7 6-8v56h52V46l6 8 14-7-10-22-22-11c-3 8-25 8-28 0z", "M36 14c1 12 27 12 28 0"],
+  polo: ["M36 14 14 25 4 47l14 7 6-8v56h52V46l6 8 14-7-10-22-22-11-14 6z", "M36 14l6 14 8-8 8 8 6-14M50 20v24"],
+  chemise: ["M36 12 18 20 5 88l13 3 7-38v51h50V53l7 38 13-3-13-68-18-8-14 6z", "M36 12l5 14 9-8 9 8 5-14M50 18v86M60 42h10v11H60z"],
+  pull: ["M37 14 18 22 4 88l14 4 8-36v46h48V56l8 36 14-4-14-66-19-8c-4 6-22 6-26 0z", "M37 14c2 11 24 11 26 0M26 96h48M5 82l14 4M95 82l-14 4"],
+  sweat: ["M34 18 18 26 4 88l14 4 8-36v46h48V56l8 36 14-4-14-62-16-8C68 4 32 4 34 18z", "M34 18c4 16 28 16 32 0M44 30v14M56 30v14M36 86l5-18h18l5 18M26 96h48"],
+  gilet: ["M37 12 18 20 4 88l14 4 8-36v46h48V56l8 36 14-4-14-68-19-8-13 34z", "M50 46v56M26 96h48M54 60h.1M54 74h.1M54 88h.1"],
+  veste: ["M36 12 17 20 4 86l14 4 7-34v44h50V56l7 34 14-4-13-66-19-8-14 5z", "M36 12l-4 14 12 4 6-13 6 13 12-4-4-14M50 17v83M31 44h13v12H31zM56 44h13v12H56z"],
+  manteau: ["M37 8 19 15 6 80l13 3 5-28-3 55h58l-3-55 5 28 13-3-13-65-18-7-13 5z", "M37 8l-5 20 18 24 18-24-5-20M50 52v58M57 62h.1M57 76h.1M43 62h.1M43 76h.1M29 80l11-3M71 80l-11-3"],
+  pantalon: ["M30 8h40l8 102H57L50 38l-7 72H22z", "M29 16h42M50 16v22M33 16l-4 14M67 16l4 14"],
+  jean: ["M30 8h40l8 102H57L50 38l-7 72H22z", "M29 16h42M50 16v22M32 16c0 9-2 12-5 13M68 16c0 9 2 12 5 13M22 104h21M57 104h21"],
+  short: ["M28 24h44l10 58H55l-5-28-5 28H18z", "M27 33h46M50 33v21M31 33l-4 13M69 33l4 13"],
+  baskets: ["M12 42c8 5 17 4 22-3 9 13 22 21 41 23 11 1 16 6 16 16H10c-2-13-2-26 2-36z", "M10 70h81M40 47l-7 7M48 53l-7 7M57 58l-6 7"],
+  chaussures: ["M13 44c8 4 16 3 21-2 9 11 22 17 40 19 11 1 17 6 17 13H56l-4-3H30v7H12c-2-12-2-24 1-34z", "M30 71h61M42 50l-7 6M50 55l-6 6"],
+  bottines: ["M24 18h27c-1 12 0 22 4 29 7 9 34 6 36 25v8H56l-4-3H40v5H20c0-22 5-40 4-64z", "M40 73h51M24 26h27M46 34l-8 3M47 43l-8 4M51 51l-7 6"],
+  bonnet: ["M20 72c-3-36 14-52 30-52s33 16 30 52v18H20z", "M20 70h60M34 72v16M50 72v16M66 72v16"],
+  casquette: ["M18 66c0-24 14-36 30-36 18 0 30 12 31 32 9 3 15 8 17 15-22-9-52-10-78-3z", "M18 66c18-6 42-7 61-4M48 30v32"],
+  echarpe: ["M34 10h32l2 24-10 6 6 64H46l-4-60-8-6z", "M34 34c8 8 24 8 34 0M47 94h16M50 104v6M56 104v6M62 104v6"],
+  sac: ["M18 42h64l6 62H12z", "M34 54V32c0-20 32-20 32 0v22"],
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const HEX = h => /^#[0-9a-f]{6}$/i.test(h) ? h : "#999999";
+const ratees = new Set(); // photos introuvables : on dessine la pièce à la place
+function image(v, fiche) {
+  const mienne = photos.get(v.id);
+  if (mienne) return `<img src="${mienne.sansFond || mienne.origine}" alt="${esc(v.nom)}">`;
+  const photo = (fiche && v.photoFiche) || v.photo;
+  if (photo && !ratees.has(photo)) return `<img${photo !== v.photo ? ' class="portee"' : v.coupeHaut ? ' class="coupe"' : ""} src="${esc(photo)}" alt="${esc(v.nom)}" data-piece="${esc(v.id)}">`;
+  const f = FORMES[v.type] || FORMES.tshirt, trait = lab(HEX(v.hex))[0] > 32 ? "rgb(0 0 0/.42)" : "rgb(255 255 255/.5)";
+  return `<svg viewBox="0 0 100 118" aria-hidden="true"><path d="${f[0]}" fill="${HEX(v.hex)}" stroke="rgb(0 0 0/.28)" stroke-width=".8" stroke-linejoin="round"/><path d="${f[1]}" fill="none" stroke="${trait}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const teinte = hex => `style="--c:${HEX(hex)};--t:${encre(HEX(hex))}"`;
+const bande = hex => `<i style="background:${hex}"${lab(hex)[0] > 92 ? ' class="clair"' : ""}></i>`;
+const planche = n => `<div class="planche" role="img" aria-label="${esc(COMBOS[n].map(i => LIVRE[i].n).join(", "))}">${COMBOS[n].map(i => bande(LIVRE[i].h)).join("")}</div>`;
+const ICONES = { gauche: "M15 5l-7 7 7 7", droite: "M9 5l7 7-7 7", oter: "M6 6l12 12M18 6L6 18" };
+const icone = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[n]}"/></svg>`;
+
+/* ---------- Photos changées depuis le site (gardées dans ce navigateur) ---------- */
+const photos = new Map(); // id -> { origine, sansFond }
+const base = new Promise((ok, non) => {
+  const d = indexedDB.open("vestiaire", 2);
+  d.onupgradeneeded = () => ["photos", "pieces"].forEach(n => d.result.objectStoreNames.contains(n) || d.result.createObjectStore(n));
+  d.onsuccess = () => { d.result.onversionchange = () => d.result.close(); ok(d.result); }; d.onerror = () => non(d.error); d.onblocked = () => non(new Error("bloqué"));
+});
+base.catch(() => {});
+async function enBase(nom, mode, action) {
+  const b = await base;
+  return new Promise((ok, non) => { const t = b.transaction(nom, mode), q = action(t.objectStore(nom)); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => non(t.error); });
+}
+async function garderPhoto(id, p) {
+  if (p) p = { ...p, maj: Date.now() };
+  p ? photos.set(id, p) : photos.delete(id);
+  try { await enBase("photos", "readwrite", s => p ? s.put(p, id) : s.delete(id)); return true; } catch { return false; }
+}
+/* Efface un fond uni en partant des bords. Renvoie null si le fond n'est pas uni. */
+function retirerFond(toile) {
+  const { width: w, height: h } = toile, ctx = toile.getContext("2d"), img = ctx.getImageData(0, 0, w, h), d = img.data;
+  const bords = [];
+  for (let x = 0; x < w; x++) bords.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) bords.push(y * w, y * w + w - 1);
+  if (bords.filter(i => d[i * 4 + 3] < 20).length > bords.length * .3) return null; // déjà détourée
+  const med = c => bords.map(i => d[i * 4 + c]).sort((a, b) => a - b)[bords.length >> 1], fond = [med(0), med(1), med(2)];
+  const loin = i => Math.hypot(d[i * 4] - fond[0], d[i * 4 + 1] - fond[1], d[i * 4 + 2] - fond[2]), S = 26;
+  if (bords.filter(i => loin(i) < S).length < bords.length * .8) return null;
+  const vu = new Uint8Array(w * h), pile = bords.filter(i => loin(i) < S); pile.forEach(i => vu[i] = 1);
+  let n = 0;
+  while (pile.length) {
+    const i = pile.pop(), x = i % w; n++;
+    for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < w * h && !vu[j] && loin(j) < S) { vu[j] = 1; pile.push(j); }
+  }
+  if (n < w * h * .08 || n > w * h * .96) return null;
+  let x0 = w, x1 = 0, y0 = h, y1 = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (vu[i]) { d[i * 4 + 3] = 0; continue; }
+    const x = i % w, y = i / w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    const v = (x && vu[i - 1]) + (x < w - 1 && vu[i + 1]) + (y && vu[i - w]) + (y < h - 1 && vu[i + w]); if (v) d[i * 4 + 3] = 255 - 60 * v;
+  }
+  ctx.putImageData(img, 0, 0);
+  const r = document.createElement("canvas"); r.width = x1 - x0 + 1; r.height = y1 - y0 + 1; r.getContext("2d").drawImage(toile, -x0, -y0);
+  return r;
+}
+/* WebP si le navigateur sait l'écrire (pas Safari), sinon PNG ou JPEG, en réduisant jusqu'à une taille raisonnable */
+function encoder(toile, transparent, max = 600000) {
+  let c = toile;
+  for (;;) {
+    let u = c.toDataURL("image/webp", .86);
+    if (!u.startsWith("data:image/webp")) u = transparent ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .86);
+    if (u.length <= max || c.width < 200) return u;
+    const r = document.createElement("canvas"); r.width = c.width * .82 | 0; r.height = c.height * .82 | 0; r.getContext("2d").drawImage(c, 0, 0, r.width, r.height); c = r;
+  }
+}
+async function preparerPhoto(fichier) {
+  let img;
+  try { const u = URL.createObjectURL(fichier); img = new Image(); img.src = u; await img.decode(); URL.revokeObjectURL(u); }
+  catch { dire("Ce fichier ne s'ouvre pas comme une image. Essaie un JPG, un PNG ou une capture d'écran."); return null; }
+  const f = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  const origine = encoder(c, false), coupe = retirerFond(c), sansFond = coupe && encoder(coupe, true);
+  return { origine, sansFond, coupe: sansFond, teintes: teintesDe(coupe || c, !!coupe) };
+}
+async function changerPhoto(id, fichier) {
+  const p = await preparerPhoto(fichier); if (!p) return;
+  const l = locales.get(id), seule = l ? !!l.photoSeule : true;
+  const garde = await garderPhoto(id, p) && await noter({ ...trouver(id), photoSeule: seule });
+  afficher(); ouvrirFiche(id); apresChangement(garde, "Photo changée");
+}
+
+/* ---------- Pages ---------- */
+const page = document.getElementById("page"), fiche = document.getElementById("fiche"), annonce = document.getElementById("annonce");
+let minuteur;
+function dire(t) { (formulaire.open ? formulaire : fiche.open ? fiche : document.body).append(annonce); annonce.textContent = t; annonce.classList.add("la"); clearTimeout(minuteur); minuteur = setTimeout(() => annonce.classList.remove("la"), Math.max(2600, t.length * 60)); }
+const VIDE = `<div class="page"><div class="rien"><h1>Ton vestiaire est vide</h1><p>Ajoute une première pièce : une photo et son type suffisent.</p><button class="plein" data-geste="ajouter">Ajouter une pièce</button></div></div>`;
+
+function explication() {
+  const n = etat.combo, pieces = ORDRE.map(p => etat.tenue[p]).filter(Boolean), roles = new Map();
+  pieces.forEach(v => { const m = COMBOS[n].map(i => [i, accord(v.hex, i)]).filter(x => x[1] !== null).sort((a, b) => a[1] - b[1])[0]; const k = m ? m[0] : "neutre"; roles.set(k, [...(roles.get(k) || []), v.nom]); });
+  const lignes = COMBOS[n].map(i => `<li><span class="pastille" style="background:${LIVRE[i].h}"></span><span>${esc(LIVRE[i].n)}<br><span class="doux">${roles.has(i) ? esc(roles.get(i).join(", ")) : possede(i) ? "tu l'as, mais pas dans cette tenue" : "tu n'as pas cette couleur"}</span></span></li>`).join("");
+  return `<h2>Combinaison ${n}</h2>${planche(n)}<ul class="legende">${lignes}</ul>${roles.has("neutre") ? `<p class="doux">${esc(roles.get("neutre").join(", "))} : neutre, va avec tout.</p>` : ""}`;
+}
+const carteCombo = n => `<button class="combo" data-geste="combo" data-k="${n}" aria-pressed="${etat.combo === n}">${planche(n)}<span><b>N° ${n}</b> ${PIECES.length ? `<span class="doux">${couverture(n)} sur ${COMBOS[n].length} chez toi</span>` : ""}</span></button>`;
+function choixCombos() {
+  const l = CLASSEES.slice(0, 80), a = l.filter(n => RELATION[n].toutes), b = l.filter(n => !RELATION[n].toutes);
+  if (!l.includes(etat.combo)) a.unshift(etat.combo);
+  return `<div class="choisir" aria-label="Choisis une combinaison" role="group"><h2>Tes couleurs</h2>${a.map(carteCombo).join("")}<h2>En partie tes couleurs</h2>${b.map(carteCombo).join("")}<a class="lien" href="#couleurs">Voir les ${NUMEROS.length} combinaisons</a></div>`;
+}
+function bandes() {
+  const t = etat.tenue;
+  if (!PIECES.length) return `<div class="attente"><h1>Ajoute tes vêtements</h1><p>Le site les assemblera selon la combinaison que tu choisis.</p><button class="plein" data-geste="ajouter">Ajouter une pièce</button></div>`;
+  if (!etat.propositions.length && !Object.keys(t).length) return `<div class="attente"><h1>Rien dans ces couleurs</h1><p>Aucune de tes pièces n'a une couleur de la combinaison ${etat.combo} pour cette météo. Choisis-en une où tu as au moins une couleur.</p>${meilleure() ? `<button class="plein" data-geste="possible">Voir une combinaison possible</button>` : ""}</div>`;
+  const rang = p => p === "accessoire" ? -1 : ORDRE.indexOf(p);
+  return `<div class="bandes">${ORDRE.filter(p => t[p] || !FACULTATIF.includes(p)).sort((a, b) => rang(a) - rang(b)).map(p => {
+    const v = t[p];
+    if (!v) return `<section class="bande vide"><div class="vue"></div><div class="dire"><div><h2>${PLACES[p].nom}</h2><p>${PIECES.some(x => placeDe(x.type) === p) ? "Tu n'as rien ici qui aille avec cette combinaison." : "Rien dans ton vestiaire pour l'instant."}</p></div><button class="contour" data-geste="ajouter" data-type="${PLACES[p].types[0]}">Ajouter</button></div></section>`;
+    return `<section class="bande ${esc(v.type)} ${p === "accessoire" ? "acc" : ""}" ${teinte(v.hex)}>
+      <div class="vue">${image(v)}</div>
+      <div class="dire"><div><h2>${esc(v.nom)}</h2><p>${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
+      <div class="gestes">
+        <button data-geste="avant" data-place="${p}" aria-label="${PLACES[p].nom} : pièce précédente" title="Pièce précédente">${icone("gauche")}</button>
+        <button data-geste="apres" data-place="${p}" aria-label="${PLACES[p].nom} : pièce suivante" title="Pièce suivante">${icone("droite")}</button>
+        ${FACULTATIF.includes(p) ? `<button data-geste="oter" data-place="${p}" aria-label="Retirer ${esc(v.nom)}" title="Retirer">${icone("oter")}</button>` : ""}
+      </div></div></section>`;
+  }).join("")}</div>`;
+}
+function pageTenue() {
+  const n = etat.propositions.length;
+  const gardees = etat.gardees.map((ids, k) => {
+    const l = ORDRE.map(p => PIECES.find(v => v.id === ids[p])).filter(Boolean);
+    return l.length ? `<li><button class="mini" data-geste="revoir" data-k="${k}" aria-label="Revoir : ${esc(l.map(v => v.nom).join(", "))}">${l.map(v => `<i style="background:${HEX(v.hex)}"></i>`).join("")}</button><button class="oter" data-geste="jeter" data-k="${k}">Retirer</button></li>` : "";
+  }).join("");
+  return `<h1 class="cache">Tenue</h1><div class="composer">${choixCombos()}<div class="scene">${bandes()}</div>
+  <aside class="cote">
+    ${PIECES.length ? `<div class="choix meteo" role="group" aria-label="Météo">${Object.entries(METEO).map(([k, m]) => `<button data-geste="meteo" data-k="${k}" aria-pressed="${etat.meteo === k}">${m.nom}</button>`).join("")}</div>` : ""}
+    ${n ? `<div class="actions"><button class="plein" data-geste="nouvelle">${n > 1 ? `Autre tenue (${etat.rang + 1} sur ${n})` : "Une seule tenue possible"}</button><button class="contour" data-geste="garder">Garder cette tenue</button></div>` : ""}
+    ${etat.piece ? `<p>Tenues autour de : ${esc(etat.piece.nom)}. <button class="lien" data-geste="liberer">Enlever ce choix</button></p>` : ""}
+    <section class="bloc" aria-live="polite">${explication()}</section>
+    ${gardees ? `<section class="bloc"><h2>Tenues gardées</h2><ul class="gardees">${gardees}</ul></section>` : ""}
+  </aside></div>`;
+}
+function pagePieces() {
+  if (!PIECES.length) return VIDE;
+  const f = etat.filtre, places = ORDRE.filter(p => PIECES.some(v => placeDe(v.type) === p));
+  const l = PIECES.filter(v => f === "tout" || placeDe(v.type) === f).sort((a, b) => ORDRE.indexOf(placeDe(a.type)) - ORDRE.indexOf(placeDe(b.type)) || lab(b.hex)[0] - lab(a.hex)[0]);
+  return `<div class="page"><div class="entete"><h1>${PIECES.length} pièce${PIECES.length > 1 ? "s" : ""} dans le vestiaire</h1><button class="plein" data-geste="ajouter">Ajouter une pièce</button></div>${etatEnvoi()}
+  <div class="filtres" role="group" aria-label="Filtrer">${[["tout", "Tout"], ...places.map(p => [p, PLACES[p].nom])].map(([k, n]) => `<button data-geste="filtre" data-k="${k}" aria-pressed="${f === k}">${n}</button>`).join("")}</div>
+  <ul class="penderie">${l.map(carte).join("")}</ul></div>`;
+}
+function pageEnvies() {
+  const absentes = l => l.filter(c => !PIECES.some(v => dansPalette([c], v.hex))), a = absentes(PRINCIPALES), b = absentes(SECONDAIRES);
+  const l = [...SOUHAITS].sort((x, y) => (y.cree || y.maj || 0) - (x.cree || x.maj || 0));
+  return `<div class="page"><div class="entete"><h1>Coups de cœur</h1><button class="plein" data-geste="ajouter" data-souhait="1">Ajouter un coup de cœur</button></div>
+  ${l.length ? `<ul class="penderie envies">${l.map(carte).join("")}</ul>` : `<p class="intro">Garde ici les vêtements vus sur internet que tu n'as pas achetés. Copie l'image, puis colle-la sur cette page avec Ctrl+V.</p>`}
+  <section class="manque"><h2>Les couleurs que tu n'as pas encore</h2>
+  ${a.length || b.length ? `${nuancier("Principales", a)}${nuancier("Secondaires", b)}` : `<p class="intro">Ton vestiaire contient déjà toutes tes couleurs.</p>`}</section></div>`;
+}
+const nuancier = (titre, l) => l.length ? `<section class="groupe"><h3>${titre}</h3><ul class="nuancier">${l.map(v => `<li ${teinte(v.hex)}>${esc(v.couleur || v.nom)}</li>`).join("")}</ul></section>` : "";
+const carte = v => `<li><button class="piece" data-geste="fiche" data-id="${esc(v.id)}" ${teinte(v.hex)}><span class="vue">${image(v)}</span><b>${esc(v.nom)}</b><span class="doux">${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</span></button></li>`;
+function pageCouleurs() {
+  const palette = []; PIECES.forEach(v => { if (!palette.some(p => ecart(p.hex, v.hex) < 7)) palette.push(v); });
+  palette.sort((a, b) => lab(b.hex)[0] - lab(a.hex)[0]);
+  const FILTRES = { miennes: ["Avec mes couleurs", n => RELATION[n].toutes], portables: ["Que je peux porter", n => couverture(n) === COMBOS[n].length], toutes: ["Toutes", () => true] };
+  let l = CLASSEES.filter(FILTRES[etat.liste][1]); if (etat.couleur !== "") l = l.filter(n => COMBOS[n].includes(+etat.couleur));
+  return `<div class="page"><h1>Tes couleurs</h1>
+  ${nuancier("Principales", PRINCIPALES)}${nuancier("Secondaires", SECONDAIRES)}${nuancier("Dans ton vestiaire", palette)}
+  <h2 style="margin-top:44px">Les ${NUMEROS.length} combinaisons du livre</h2><p class="intro">Tirées de A Dictionary of Color Combinations, de Sanzo Wada. Clique sur une combinaison pour voir des tenues.</p>
+  <div class="filtres">${Object.entries(FILTRES).map(([k, f]) => `<button data-geste="liste" data-k="${k}" aria-pressed="${etat.liste === k}">${f[0]} (${CLASSEES.filter(f[1]).length})</button>`).join("")}
+  <select id="couleur" aria-label="Couleur du livre"><option value="">Toutes les couleurs</option>${LIVRE.map((c, i) => [c.n, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}"${etat.couleur === String(i) ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+  ${l.length ? `<div class="livre">${l.map(carteCombo).join("")}</div>` : `<p>Aucune combinaison ici pour l'instant. Choisis « Toutes » pour voir celles du livre.</p>`}</div>`;
+}
+function ouvrirFiche(id) {
+  const v = trouver(id); if (!v) return;
+  const mienne = photos.get(id); fiche.dataset.id = id;
+  const mariees = PIECES.filter(x => placeDe(x.type) !== placeDe(v.type) && juger([v.hex, x.hex]).sorte !== "hors").length;
+  const lien = /^https?:\/\//i.test(v.lien || "") ? `<a href="${esc(v.lien)}" target="_blank" rel="noopener">Voir l'article</a>` : "";
+  if (fiche.contains(annonce)) document.body.append(annonce);
+  if (formulaire.contains(annonce)) document.body.append(annonce);
+  fiche.innerHTML = `<div class="detail" ${teinte(v.hex)}><div class="vue">${image(v, true)}</div><div class="corps"><div><h2>${esc(v.nom)}</h2><p class="doux">${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
+  ${PIECES.length > (v.souhait ? 0 : 1) ? `<p>Va avec ${mariees} ${v.souhait ? "" : "autre"}${!v.souhait && mariees > 1 ? "s" : ""} pièce${mariees > 1 ? "s" : ""} de ton vestiaire.</p>` : ""}${v.souhait ? (rangCouleur(v.hex) && !PIECES.some(x => PALETTE.some(c => dansPalette([c], x.hex) && dansPalette([c], v.hex))) ? "<p>C'est une de tes couleurs, et tu ne l'as pas encore.</p>" : "") : `<p class="doux">Météo : ${(v.meteo || Object.keys(METEO)).map(m => METEO[m].nom.toLowerCase()).join(", ")}</p>`}${v.note ? `<p>${esc(v.note)}</p>` : ""}${lien}
+  <div class="photo-choix"><label class="lien">Changer la photo<input type="file" accept="image/*" data-photo="${esc(v.id)}"></label>${mienne ? `
+    ${mienne.coupe ? `<button class="lien" data-geste="fond" data-id="${esc(v.id)}">${mienne.sansFond ? "Garder le fond" : "Retirer le fond"}</button>` : ""}
+    ${locales.get(id)?.photoSeule && !locales.get(id).publie ? `<button class="lien" data-geste="photo-origine" data-id="${esc(v.id)}">Remettre la photo d'avant</button>` : ""}` : ""}<button class="lien" data-geste="modifier" data-id="${esc(v.id)}">Modifier</button><button class="lien" data-geste="supprimer" data-id="${esc(v.id)}">Supprimer</button></div>
+  ${v.souhait ? `<button class="plein" data-geste="achete" data-id="${esc(v.id)}">Je l'ai acheté</button>` : `<button class="plein" data-geste="avec" data-id="${esc(v.id)}">Faire une tenue avec</button>`}<button class="lien" data-geste="fermer">Fermer</button></div></div>`;
+  if (!fiche.open) fiche.showModal();
+}
+const PAGES = { tenue: pageTenue, pieces: pagePieces, envies: pageEnvies, couleurs: pageCouleurs };
+const courante = () => PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "tenue";
+function afficher(focus) {
+  const k = courante(), avant = page.querySelector(".choisir"), pos = avant && [avant.scrollTop, avant.scrollLeft];
+  page.innerHTML = PAGES[k]();
+  document.querySelectorAll(".tete nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const liste = page.querySelector(".choisir");
+  if (liste && pos) { [liste.scrollTop, liste.scrollLeft] = pos; }
+  else if (liste) { const b = liste.querySelector("[aria-pressed=true]"); if (b) { liste.scrollTop = b.offsetTop - 60; liste.scrollLeft = b.offsetLeft - 60; } }
+  if (focus) page.querySelector(focus)?.focus({ preventScroll: true });
+}
+function vers(k) { if (courante() === k) afficher(); else location.hash = k; scrollTo(0, 0); }
+document.addEventListener("click", e => {
+  if (e.target === fiche) return fiche.close();
+  const b = e.target.closest("[data-geste]"); if (!b) return;
+  const { geste, place: p, k, id } = b.dataset;
+  const ici = `[data-geste="${geste}"]${p ? `[data-place="${p}"]` : ""}${k ? `[data-k="${k}"]` : ""}`;
+  switch (geste) {
+    case "combo": choisirCombo(k); if (courante() !== "tenue") return vers("tenue"); break;
+    case "possible": etat.piece = null; choisirCombo(meilleure()); break;
+    case "nouvelle": if (etat.propositions.length > 1) { etat.rang = (etat.rang + 1) % etat.propositions.length; etat.tenue = { ...etat.propositions[etat.rang] }; } break;
+    case "avant": changer(p, -1); break;
+    case "apres": changer(p, 1); break;
+    case "oter": delete etat.tenue[p]; break;
+    case "meteo": etat.meteo = k; composer(); break;
+    case "liberer": etat.piece = null; composer(); break;
+    case "garder": {
+      if (etat.gardees.some(g => ORDRE.every(p => (g[p] || "") === (etat.tenue[p]?.id || "")))) return dire("Tenue déjà gardée.");
+      etat.gardees = [{ ...Object.fromEntries(Object.entries(etat.tenue).map(([p, v]) => [p, v.id])), combo: etat.combo }, ...etat.gardees];
+      dire(garderTenues() || compte.qui ? compte.qui ? "Tenue gardée dans ton compte." : "Tenue gardée sur cet appareil." : "Tenue gardée jusqu'à la fermeture de la page : ce navigateur bloque l'enregistrement."); break;
+    }
+    case "revoir": { const g = etat.gardees[k], t = {}; ORDRE.forEach(p => { const v = PIECES.find(v => v.id === g[p]); if (v) t[p] = v; }); etat.piece = null; if (COMBOS[g.combo]) choisirCombo(g.combo); etat.tenue = t; break; }
+    case "jeter": etat.gardees = etat.gardees.filter((_, i) => i !== +k); garderTenues(); break;
+    case "filtre": etat.filtre = k; break;
+    case "liste": etat.liste = k; break;
+    case "fiche": return ouvrirFiche(id);
+    case "fermer": return fiche.close();
+    case "fond": { const m = photos.get(id); garderPhoto(id, { ...m, sansFond: m.sansFond ? null : m.coupe }); noter(trouver(id)).then(ok => { afficher(); ouvrirFiche(id); if (compte.qui || liaison()) apresChangement(ok, "Photo changée"); }); return; }
+    case "photo-origine": garderPhoto(id, null); if (locales.get(id)?.synchro) { noter({ id, annule: true }); synchroniser(); } else oublier(id); afficher(); ouvrirFiche(id); return dire("Photo d'avant remise.");
+    case "avec": { fiche.close(); const v = trouver(id), n = comboPour(v); if (!n) return dire("Aucune combinaison du livre ne contient cette couleur."); if (!v.meteo?.includes(etat.meteo) && v.meteo?.length) etat.meteo = v.meteo[0]; etat.piece = v; choisirCombo(n); return vers("tenue"); }
+  }
+  afficher(ici);
+});
+document.addEventListener("error", e => {
+  const v = e.target.dataset?.piece && PIECES.find(x => x.id === e.target.dataset.piece); if (!v) return;
+  ratees.add(e.target.getAttribute("src")); const vue = e.target.closest(".vue"); if (vue) vue.innerHTML = image(v);
+}, true);
+document.addEventListener("change", e => { if (e.target.dataset.photo && e.target.files[0]) return changerPhoto(e.target.dataset.photo, e.target.files[0]); if (e.target.id === "couleur") { etat.couleur = e.target.value; afficher("#couleur"); } });
+addEventListener("hashchange", () => { afficher(); scrollTo(0, 0); });
+// l'affichage démarre dans compte.js, une fois les pièces chargées
+</script>
+<script>
+"use strict";
+/* Ajouter, modifier, supprimer une pièce depuis le site, et enregistrer sur GitHub.
+   Chaque changement est d'abord gardé dans ce navigateur (locales + photos), puis envoyé
+   dans ajouts.js et photos/ si GitHub est relié. */
+const formulaire = document.getElementById("formulaire");
+const TYPES = {
+  tshirt: ["T-shirt", "fdc"], polo: ["Polo", "dc"], chemise: ["Chemise", "fdc"], pull: ["Pull", "fd"], sweat: ["Sweat", "fd"], gilet: ["Gilet", "fd"],
+  veste: ["Veste", "d"], manteau: ["Manteau", "f"], pantalon: ["Pantalon", "fdc"], jean: ["Jean", "fd"], short: ["Short", "c"],
+  baskets: ["Baskets", "fdc"], chaussures: ["Chaussures", "fdc"], bottines: ["Bottines", "fd"], bonnet: ["Bonnet", "f"], casquette: ["Casquette", "dc"], echarpe: ["Écharpe", "f"], sac: ["Sac", "fdc"],
+};
+const NOMS_COULEURS = Object.entries({ "Blanc": "#f7f7f5", "Crème": "#f1e9cf", "Beige": "#cdb893", "Camel": "#b98a56", "Marron": "#6b4630", "Marron foncé": "#3d2b1f", "Gris clair": "#bdbfc1", "Gris": "#8c8f92", "Anthracite": "#3f4245", "Noir": "#1b1b1c", "Bleu nuit": "#262f40", "Bleu marine": "#1f2a4a", "Denim": "#50698a", "Bleu": "#2f63b5", "Bleu ciel": "#a9c6e4", "Bleu canard": "#17696c", "Turquoise": "#3fb3ae", "Vert": "#1c7a4a", "Vert foncé": "#0b6650", "Vert sapin": "#1a4430", "Olive": "#5f6b38", "Vert sauge": "#9dab8f", "Jaune": "#f2d021", "Moutarde": "#d3a21a", "Orange": "#e8792b", "Rouille": "#a8461c", "Rouge": "#c0262d", "Bordeaux": "#6b2430", "Rose": "#e0a0ac", "Rose pâle": "#ecd2cf", "Violet": "#6a4a8c", "Lilas": "#b9a5cf" });
+const nomCouleur = hex => NOMS_COULEURS.map(([n, h]) => [n, ecart(h, hex)]).sort((a, b) => a[1] - b[1])[0][0];
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "piece";
+
+/* ---------- Changements gardés dans ce navigateur ---------- */
+const locales = new Map(); // id -> pièce complète, ou { id, supprime: true } ; publie = déjà sur GitHub
+function rebatir() {
+  const m = new Map((window.VETEMENTS || []).map(v => [v.id, v]));
+  for (const v of [...(window.AJOUTS || []), ...locales.values()]) if (!v.annule) v.supprime ? m.delete(v.id) : m.set(v.id, v);
+  const l = [...m.values()].filter(v => placeDe(v.type) && /^#[0-9a-f]{6}$/i.test(v.hex));
+  PIECES.splice(0, PIECES.length, ...l.filter(v => !v.souhait)); SOUHAITS.splice(0, SOUHAITS.length, ...l.filter(v => v.souhait));
+  const avant = etat.tenue, ids = Object.entries(avant); composer(); // on garde à l'écran la tenue en cours si elle existe toujours
+  if (ids.length && ids.every(([p, v]) => PIECES.some(x => x.id === v.id && placeDe(x.type) === p))) etat.tenue = Object.fromEntries(ids.map(([p, v]) => [p, trouver(v.id)]));
+}
+async function noter(v) { // garde un changement, puis l'envoie si possible
+  const r = { ...v, maj: Date.now() }; delete r.publie; delete r.synchro;
+  const p = photos.get(r.id); if (p && !r.supprime && !r.annule) r.photoMaj = p.maj = p.maj || r.maj; else delete r.photoMaj;
+  locales.set(r.id, r); rebatir();
+  try { await enBase("pieces", "readwrite", s => s.put(r, r.id)); return true; } catch { return false; }
+}
+async function oublier(id) { locales.delete(id); rebatir(); try { await enBase("pieces", "readwrite", s => s.delete(id)); } catch { /* rien à effacer */ } }
+const enAttente = () => [...locales.values()].filter(v => !v.publie && !v.synchro);
+async function chargerLocal() {
+  try {
+    const lireTout = async n => { const k = await enBase(n, "readonly", s => s.getAllKeys()), v = await enBase(n, "readonly", s => s.getAll()); return k.map((x, i) => [x, v[i]]); };
+    (await lireTout("photos")).forEach(([k, v]) => photos.set(k, v));
+    (await lireTout("pieces")).forEach(([k, v]) => locales.set(k, v));
+  } catch { return; /* stockage bloqué : on garde le contenu du site */ }
+  // ce qui est arrivé sur le site n'a plus besoin d'être gardé ici
+  for (const v of [...locales.values()]) if (v.publie) {
+    const site = (window.AJOUTS || []).find(a => a.id === v.id);
+    if (v.supprime ? !site || site.supprime : site && site.maj >= v.maj) { locales.delete(v.id); photos.delete(v.id); enBase("pieces", "readwrite", s => s.delete(v.id)).catch(() => {}); enBase("photos", "readwrite", s => s.delete(v.id)).catch(() => {}); }
+  }
+  rebatir();
+  for (const id of [...photos.keys()]) if (!locales.has(id)) { const v = trouver(id); if (v) await noter({ ...v, photoSeule: true }); }
+  if (!locales.size && !photos.size) return;
+  afficher();
+}
+
+/* ---------- Couleurs de la photo ---------- */
+function teintesDe(toile, detouree) {
+  const f = Math.min(1, 140 / Math.max(toile.width, toile.height)), c = document.createElement("canvas");
+  c.width = Math.max(1, toile.width * f | 0); c.height = Math.max(1, toile.height * f | 0);
+  const x = c.getContext("2d"); x.drawImage(toile, 0, 0, c.width, c.height);
+  const m = detouree ? 0 : .22, a = Math.round(c.width * m), b = Math.round(c.height * m), d = x.getImageData(a, b, Math.max(1, c.width - 2 * a), Math.max(1, c.height - 2 * b)).data, tas = {};
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 220) continue;
+    const k = (d[i] >> 4) + "," + (d[i + 1] >> 4) + "," + (d[i + 2] >> 4), t = tas[k] = tas[k] || [0, 0, 0, 0];
+    t[0]++; t[1] += d[i]; t[2] += d[i + 1]; t[3] += d[i + 2];
+  }
+  const groupes = [];
+  Object.values(tas).sort((p, q) => q[0] - p[0]).slice(0, 160).forEach(t => {
+    const hex = "#" + [1, 2, 3].map(i => Math.round(t[i] / t[0]).toString(16).padStart(2, "0")).join("");
+    const g = groupes.find(g => ecart(g.hex, hex) < 12); g ? g.n += t[0] : groupes.push({ hex, n: t[0] });
+  });
+  return groupes.sort((p, q) => q.n - p.n).slice(0, 5).map(g => g.hex);
+}
+
+/* ---------- Formulaire ---------- */
+let saisie = null;
+const mets = l => Object.keys(METEO).filter(m => l.includes(m[0]));
+function ouvrirAjout(type = "tshirt", id = null, souhait = false) {
+  const v = id && trouver(id); if (v) souhait = !!v.souhait;
+  saisie = { id, souhait, photo: null, teintes: [], meteoTouchee: !!v, nomTouche: !!v };
+  const t = v ? v.type : type, meteo = v ? v.meteo || Object.keys(METEO) : mets(TYPES[t][1]);
+  formulaire.innerHTML = `<form class="ajout" method="dialog" novalidate>
+    <h2>${v ? souhait ? "Modifier le coup de cœur" : "Modifier la pièce" : souhait ? "Ajouter un coup de cœur" : "Ajouter une pièce"}</h2>
+    <label class="depot"><span class="vue" id="apercu">${v ? image(v) : ""}</span><span class="lien">${v ? "Changer la photo" : "Choisir une photo"}</span><span class="doux">ou colle une image avec Ctrl+V</span><input type="file" accept="image/*" id="f-photo"></label>
+    <div class="champs">
+      <label>Type<select id="f-type">${ORDRE.map(p => `<optgroup label="${PLACES[p].nom}">${PLACES[p].types.map(k => `<option value="${k}"${k === t ? " selected" : ""}>${TYPES[k][0]}</option>`).join("")}</optgroup>`).join("")}</select></label>
+      <fieldset><legend>Couleur principale</legend><div class="teintes"><span id="f-teintes"></span><label class="libre"><input type="color" id="f-hex" value="${v ? HEX(v.hex) : "#8c8f92"}"><span>Autre</span></label></div>
+        <input id="f-couleur" aria-label="Nom de la couleur" value="${esc(v ? v.couleur : "")}" placeholder="Nom de la couleur" maxlength="40"></fieldset>
+      <label>Nom<input id="f-nom" value="${esc(v ? v.nom : "")}" placeholder="${TYPES[t][0]}" maxlength="60"></label>
+      <label>Marque<input id="f-marque" value="${esc(v ? v.marque : "")}" placeholder="Facultatif" maxlength="60"></label>
+      <fieldset${souhait ? " hidden" : ""}><legend>Météo</legend><div class="cases">${Object.entries(METEO).map(([k, m]) => `<label><input type="checkbox" name="meteo" value="${k}"${meteo.includes(k) ? " checked" : ""}>${m.nom}</label>`).join("")}</div></fieldset>
+      <label class="case"${souhait ? " hidden" : ""}><input type="checkbox" id="f-motif"${v?.motif ? " checked" : ""}>Rayée, à carreaux ou imprimée</label>
+      <label>Lien de l'article<input id="f-lien" type="url" value="${esc(v ? v.lien : "")}" placeholder="Facultatif"></label>
+      <p class="erreur" id="f-erreur" role="alert"></p>
+      <div class="fin"><button class="plein" type="submit" value="ok">${v ? "Enregistrer" : souhait ? "Ajouter aux coups de cœur" : "Ajouter au vestiaire"}</button><button class="lien" type="button" data-geste="annuler">Annuler</button></div>
+    </div></form>`;
+  saisie.couleurChoisie = !!v;
+  if (fiche.open) fiche.close();
+  formulaire.showModal();
+}
+const $ = id => document.getElementById(id);
+function choisirCouleur(hex) {
+  $("f-hex").value = hex; $("f-couleur").value = nomCouleur(hex); saisie.couleurChoisie = true;
+  formulaire.querySelectorAll("[data-teinte]").forEach(b => b.setAttribute("aria-pressed", b.dataset.teinte === hex));
+  $("f-erreur").textContent = "";
+}
+async function photoSaisie(fichier) {
+  const s = saisie, p = await preparerPhoto(fichier); if (!p || s !== saisie) return;
+  s.photo = p;
+  $("apercu").innerHTML = `<img src="${p.sansFond || p.origine}" alt="">`;
+  formulaire.querySelector(".depot .lien").textContent = "Changer la photo";
+  $("f-teintes").innerHTML = p.teintes.map(h => `<button type="button" data-teinte="${h}" style="background:${h}" aria-label="${nomCouleur(h)}" title="${nomCouleur(h)}"></button>`).join("");
+  if (p.teintes[0] && !s.id) choisirCouleur(p.teintes[0]);
+}
+async function validerSaisie() {
+  const lien = $("f-lien").value.trim(), meteo = [...formulaire.querySelectorAll("[name=meteo]:checked")].map(c => c.value);
+  const err = !saisie.couleurChoisie ? "Ajoute une photo ou choisis une couleur : elle sert à composer les tenues." : !meteo.length ? "Coche au moins une météo." : lien && !/^https?:\/\//i.test(lien) ? "Le lien doit commencer par https://" : "";
+  if (err) return void ($("f-erreur").textContent = err);
+  const type = $("f-type").value, nom = $("f-nom").value.trim() || TYPES[type][0], avant = saisie.id && trouver(saisie.id);
+  const hex = $("f-hex").value.toLowerCase(), v = { ...(avant || { photo: "" }), id: saisie.id || `${slug(nom)}-${Date.now().toString(36)}`, type, nom, marque: $("f-marque").value.trim(), couleur: $("f-couleur").value.trim() || nomCouleur(hex), hex, meteo, motif: $("f-motif").checked, lien };
+  delete v.photoSeule; if (saisie.souhait) v.souhait = true; if (!avant) v.cree = Date.now();
+  const s = saisie; saisie = null; formulaire.close();
+  let ok = true; if (s.photo) ok = await garderPhoto(v.id, s.photo);
+  ok = await noter(v) && ok;
+  if (!s.id) { etat.filtre = "tout"; if (!s.souhait) { etat.tenue = {}; composer(); } }
+  afficher(); apresChangement(ok, s.souhait ? s.id ? "Coup de cœur modifié" : "Coup de cœur ajouté" : s.id ? "Pièce modifiée" : "Pièce ajoutée");
+}
+async function apresChangement(garde, quoi) {
+  if (!garde && !compte.qui) return dire(`${quoi} jusqu'à la fermeture de la page : ce navigateur bloque l'enregistrement.`);
+  if (compte.qui) { dire(`${quoi}. Sauvegarde…`); await synchroniser(); if (!compte.erreur) dire(`${quoi}. C'est sauvegardé dans ton compte.`); return; }
+  if (compte.claude) return dire(`${quoi} sur cet appareil. ${compte.erreur || "La sauvegarde se fera dès son ouverture."}`);
+  if (compte.actif) return dire(`${quoi} sur cet appareil. Connecte-toi pour tout retrouver partout.`);
+  if (!liaison()) return dire(`${quoi} sur cet appareil.`);
+  dire(`${quoi}. Envoi sur GitHub…`); await publier();
+}
+
+/* ---------- GitHub ---------- */
+const liaison = () => lire("vestiaire-github", null);
+const devine = () => { const m = location.hostname.match(/^([\w-]+)\.github\.io$/i); return m ? [m[1], location.pathname.split("/")[1] || `${m[1]}.github.io`] : ["", ""]; };
+async function api(l, chemin, corps, methode) {
+  let r;
+  try { r = await fetch(`https://api.github.com/repos/${encodeURIComponent(l.compte)}/${encodeURIComponent(l.depot)}${chemin}`, { method: methode || (corps ? "POST" : "GET"), cache: "no-store", headers: { Authorization: `Bearer ${l.jeton}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, body: corps && JSON.stringify(corps) }); }
+  catch { throw Object.assign(new Error("GitHub ne répond pas. Vérifie ta connexion internet."), { code: 0 }); }
+  if (r.ok) return r.json();
+  const m = { 401: "GitHub refuse la clé : elle est fausse ou expirée.", 403: "La clé n'a pas le droit d'écrire : il faut « Contents : Read and write ».", 404: "Dépôt introuvable, ou la clé n'y a pas accès.", 409: "Le dépôt est vide : dépose d'abord les fichiers du site." }[r.status];
+  throw Object.assign(new Error(m || `GitHub a répondu une erreur (${r.status}).`), { code: r.status });
+}
+function ouvrirGithub() {
+  const l = liaison(), [c, d] = l ? [l.compte, l.depot] : devine();
+  formulaire.innerHTML = l ? `<div class="ajout seul"><h2>GitHub est relié</h2><p>Tes changements vont dans ${esc(l.compte)}/${esc(l.depot)}. Le site public se met à jour une minute ou deux après.</p><div class="fin"><button class="contour" type="button" data-geste="delier">Ne plus relier cet appareil</button><button class="lien" type="button" data-geste="annuler">Fermer</button></div></div>`
+  : `<form class="ajout seul" method="dialog" novalidate id="f-github"><h2>Relier le site à GitHub</h2>
+    <p>À faire une fois par appareil. Tes pièces iront ensuite toutes seules dans ton dépôt, et se verront partout.</p>
+    <ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crée une clé sur GitHub</a>.</li><li>Dans « Repository access », choisis « Only select repositories », puis seulement le dépôt de ce site.</li><li>Dans « Permissions », ajoute « Contents » en « Read and write ».</li><li>Copie la clé et colle-la ici.</li></ol>
+    <label>Compte GitHub<input id="g-compte" value="${esc(c)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label>Nom du dépôt<input id="g-depot" value="${esc(d)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label>Clé<input id="g-jeton" type="password" autocomplete="off"></label>
+    <p class="doux">La clé reste dans ce navigateur et n'est envoyée qu'à GitHub. Ne relie pas un ordinateur partagé.</p>
+    <p class="erreur" id="g-erreur" role="alert"></p>
+    <div class="fin"><button class="plein" type="submit">Relier</button><button class="lien" type="button" data-geste="annuler">Annuler</button></div></form>`;
+  if (fiche.open) fiche.close();
+  if (!formulaire.open) formulaire.showModal();
+}
+async function relier() {
+  const l = { compte: $("g-compte").value.trim(), depot: $("g-depot").value.trim(), jeton: $("g-jeton").value.trim() }, e = $("g-erreur"), b = formulaire.querySelector(".plein");
+  if (!l.compte || !l.depot || !l.jeton) return void (e.textContent = "Remplis les trois cases.");
+  b.disabled = true; e.textContent = "";
+  try {
+    const r = await api(l, ""); l.branche = r.default_branch;
+    try { await api(l, `/contents/index.html?ref=${encodeURIComponent(l.branche)}`); }
+    catch (x) { throw x.code === 404 ? new Error("Ce dépôt ne contient pas le site : index.html doit être à la racine.") : x; }
+    if (r.permissions && !r.permissions.push) throw new Error("La clé n'a pas le droit d'écrire dans ce dépôt.");
+  } catch (x) { b.disabled = false; e.textContent = x.message; return; }
+  const ok = ecrire("vestiaire-github", l); formulaire.close(); afficher();
+  if (!ok) return dire("Ce navigateur bloque l'enregistrement : la liaison n'a pas pu être gardée.");
+  if (enAttente().length) { dire("GitHub est relié. Envoi de tes pièces…"); await publier(); } else dire("GitHub est relié.");
+}
+const FICHIER = "ajouts.js"; // créé tout seul au premier envoi
+let envoi = null;
+function publier() { return envoi = (envoi || Promise.resolve()).then(envoyer); }
+async function envoyer(essai = 0) {
+  const l = liaison(), lot = enAttente().filter(v => !v.annule); if (!l || !lot.length) return;
+  try {
+    const br = encodeURIComponent(l.branche), tete = (await api(l, `/git/ref/heads/${br}`)).object.sha, commit = await api(l, `/git/commits/${tete}`);
+    let liste = [];
+    try {
+      const f = await api(l, `/contents/${FICHIER}?ref=${tete}`), txt = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0)));
+      liste = JSON.parse(txt.slice(txt.indexOf("=", txt.indexOf("window.AJOUTS")) + 1).trim().replace(/;$/, ""));
+    } catch (x) { if (x.code !== 404) throw x.code === undefined ? new Error("ajouts.js est illisible dans le dépôt : supprime ce fichier, puis réessaie.") : x; }
+    const arbre = [], faits = [];
+    for (const v of lot) {
+      const p = photos.get(v.id), e = { ...v }; delete e.photoSeule;
+      if (p && !v.supprime) {
+        const url = p.sansFond || p.origine, ext = url.startsWith("data:image/png") ? "png" : "webp", chemin = `photos/${v.id}.${ext}`;
+        arbre.push({ path: chemin, mode: "100644", type: "blob", sha: (await api(l, "/git/blobs", { content: url.split(",")[1], encoding: "base64" })).sha });
+        e.photo = `${chemin}?v=${v.maj}`; delete e.coupeHaut; delete e.photoFiche;
+      }
+      liste = liste.filter(x => x.id !== v.id);
+      if (!v.supprime || (window.VETEMENTS || []).some(x => x.id === v.id)) liste.push(e);
+      faits.push(v);
+    }
+    arbre.push({ path: FICHIER, mode: "100644", type: "blob", content: `/* Écrit par le site quand tu ajoutes, modifies ou supprimes une pièce. Ne pas modifier à la main. */\nwindow.AJOUTS = ${JSON.stringify(liste, null, 2)};\n` });
+    const t = await api(l, "/git/trees", { base_tree: commit.tree.sha, tree: arbre });
+    const c = await api(l, "/git/commits", { message: faits.length > 1 ? `Vestiaire : ${faits.length} changements` : `Vestiaire : ${faits[0].nom || faits[0].id}`, tree: t.sha, parents: [tete] });
+    await api(l, `/git/refs/heads/${br}`, { sha: c.sha }, "PATCH");
+    for (const v of faits) if (locales.get(v.id) === v) { v.publie = true; enBase("pieces", "readwrite", s => s.put(v, v.id)).catch(() => {}); }
+    afficher(); dire("Enregistré sur GitHub. Visible partout dans une minute ou deux.");
+  } catch (x) {
+    if (x.code === 422 && essai < 2) return envoyer(essai + 1); // le dépôt a changé entre-temps
+    afficher(); dire(`${x.message} Tes changements restent sur cet appareil.`);
+  }
+}
+function etatEnvoi() { // ligne sous le titre de « Mes pièces »
+  const n = enAttente().length, l = liaison();
+  if (compte.actif) {
+    if (!compte.qui) return `<p class="envoi doux">${compte.claude && !compte.erreur ? "Ouverture de ta sauvegarde…" : compte.erreur ? esc(compte.erreur) : `<button class="lien" data-geste="compte">Connecte-toi</button> pour retrouver tes pièces et tes tenues sur tous tes appareils.`}</p>`;
+    return `<p class="envoi doux">${compte.erreur ? `${esc(compte.erreur)} <button class="lien" data-geste="synchroniser">Réessayer</button>` : n ? `Sauvegarde de ${n} changement${n > 1 ? "s" : ""} en cours…` : compte.dernier ? "Sauvegardé dans ton compte." : "Lecture de ta sauvegarde…"}</p>`;
+  }
+  if (!n) return `<p class="envoi doux">${l ? `Relié à GitHub. <button class="lien" data-geste="github">Gérer</button>` : `<button class="lien" data-geste="github">Relier à GitHub</button>`}</p>`;
+  return `<p class="envoi">${n} changement${n > 1 ? "s" : ""} sur cet appareil seulement. <button class="lien" data-geste="${l ? "publier" : "github"}">${l ? "Envoyer sur GitHub" : "Relier GitHub pour les voir partout"}</button></p>`;
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener("click", async e => {
+  if (e.target === formulaire) return; // un clic à côté ne fait pas perdre la saisie
+  const t = e.target.closest("[data-teinte]"); if (t) return choisirCouleur(t.dataset.teinte);
+  const b = e.target.closest("[data-geste]"); if (!b) return;
+  const { geste, id, type, souhait } = b.dataset;
+  if (geste === "ajouter") ouvrirAjout(type || undefined, null, !!souhait);
+  if (geste === "achete") { const v = { ...trouver(id) }; delete v.souhait; fiche.close(); const ok = await noter(v); etat.tenue = {}; composer(); etat.filtre = "tout"; vers("pieces"); apresChangement(ok, "Bien reçu : la pièce est dans ton vestiaire"); }
+  if (geste === "modifier") ouvrirAjout(undefined, id);
+  if (geste === "annuler") { saisie = null; formulaire.close(); }
+  if (geste === "github") ouvrirGithub();
+  if (geste === "delier") { try { localStorage.removeItem("vestiaire-github"); } catch { /* déjà absent */ } formulaire.close(); afficher(); dire("Cet appareil n'est plus relié. Pense à supprimer la clé sur GitHub."); }
+  if (geste === "publier") { dire("Envoi sur GitHub…"); publier(); }
+  if (geste === "supprimer") {
+    if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = "Confirmer la suppression"; return; }
+    const v = trouver(id), surSite = [...(window.VETEMENTS || []), ...(window.AJOUTS || [])].some(x => x.id === id) || locales.get(id)?.publie || locales.get(id)?.synchro;
+    fiche.close(); await garderPhoto(id, null);
+    const ok = surSite ? await noter({ id, nom: v.nom, supprime: true }) : (await oublier(id), true);
+    const quoi = v.souhait ? "Coup de cœur supprimé" : "Pièce supprimée"; afficher(); surSite ? apresChangement(ok, quoi) : dire(`${quoi}.`);
+  }
+});
+formulaire.addEventListener("submit", e => { e.preventDefault(); e.target.id === "f-github" ? relier() : validerSaisie(); });
+formulaire.addEventListener("change", e => {
+  if (e.target.id === "f-photo" && e.target.files[0]) photoSaisie(e.target.files[0]);
+  if (e.target.name === "meteo") saisie.meteoTouchee = true;
+  if (e.target.id === "f-type") {
+    $("f-nom").placeholder = TYPES[e.target.value][0];
+    if (!saisie.meteoTouchee) formulaire.querySelectorAll("[name=meteo]").forEach(c => c.checked = mets(TYPES[e.target.value][1]).includes(c.value));
+  }
+});
+formulaire.addEventListener("input", e => { if (e.target.id === "f-hex") choisirCouleur(e.target.value); });
+document.addEventListener("paste", e => {
+  const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith("image/")); if (!f) return;
+  if (formulaire.open && saisie) { e.preventDefault(); photoSaisie(f); } else if (fiche.open) { e.preventDefault(); changerPhoto(fiche.dataset.id, f); }
+  else if (!formulaire.open && ["pieces", "envies"].includes(courante())) { e.preventDefault(); ouvrirAjout(undefined, null, courante() === "envies"); photoSaisie(f); }
+});
+rebatir();
+const chargementLocal = chargerLocal();
+</script>
+<script>
+"use strict";
+/* Compte en ligne : connexion Google (Firebase) et sauvegarde des pièces, photos et tenues.
+   Tout est d'abord gardé dans le navigateur, puis échangé avec le compte. Pour chaque pièce,
+   le changement le plus récent gagne (champ maj). */
+const compte = { claude: !!window.COMPTE?.claude, actif: !!(window.COMPTE?.claude || (window.COMPTE?.apiKey && window.COMPTE?.projectId)), pret: false, qui: null, enCours: false, dernier: 0, erreur: "" };
+const boutonCompte = document.getElementById("bouton-compte");
+let bd, authent;
+
+const MESSAGES = {
+  "auth/popup-blocked": "Le navigateur a bloqué la fenêtre de connexion : autorise les pop-ups pour ce site, puis réessaie.",
+  "auth/unauthorized-domain": `Firebase ne connaît pas ce site : ajoute ${location.hostname} dans Authentication, Settings, Authorized domains.`,
+  "auth/operation-not-allowed": "La connexion Google n'est pas activée dans Firebase (Authentication, Sign-in method).",
+  "auth/configuration-not-found": "La connexion n'est pas activée dans Firebase (Authentication, Sign-in method, Google).",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "La valeur apiKey de compte-config.js est fausse.",
+  "auth/network-request-failed": "Pas de connexion internet.",
+  "permission-denied": "La base refuse l'accès : vérifie l'adresse mail écrite dans les règles Firestore.",
+  "not-found": "La base Firestore n'existe pas encore : crée-la dans Firebase.",
+  "resource-exhausted": "La limite gratuite du jour est atteinte. Réessaie demain.",
+  "unavailable": "La sauvegarde ne répond pas. Vérifie ta connexion internet.",
+  "sans-claude": "La sauvegarde ne s'est pas ouverte. Vérifie que tu es connecté à ton compte Claude, puis recharge la page.",
+  "quota_exceeded": "La sauvegarde est pleine : supprime des pièces.",
+  "quota_or_state": "Le stockage des photos est plein.",
+  "resource_exhausted": "Trop de changements d'un coup. Réessaie dans une minute.",
+  "revoked": "La sauvegarde s'est fermée. Recharge la page.",
+};
+const expliquer = x => MESSAGES[x.code] || MESSAGES[String(x.code || "").replace("firestore/", "")] || `Erreur ${x.code || x.message}.`;
+
+function afficherCompte() {
+  boutonCompte.hidden = !compte.actif || compte.claude;
+  boutonCompte.textContent = compte.qui ? "Mon compte" : "Se connecter";
+  boutonCompte.disabled = compte.actif && !compte.pret;
+}
+async function demarrerCompte() {
+  afficherCompte(); if (!compte.actif) return;
+  try { await new Promise((ok, non) => { const s = document.createElement("script"); s.src = compte.claude ? "claude.js" : "firebase.js"; s.onload = ok; s.onerror = () => non(new Error("fichier de connexion introuvable")); document.head.append(s); }); 
+    const app = FB.initializeApp(window.COMPTE); authent = FB.getAuth(app); bd = FB.getFirestore(app);
+  } catch (x) { compte.erreur = expliquer(x); compte.pret = true; return afficherCompte(); }
+  FB.onAuthStateChanged(authent, u => {
+    compte.pret = true; compte.qui = u; compte.erreur = u || !compte.claude ? "" : MESSAGES["sans-claude"]; afficherCompte();
+    if (courante() === "pieces") afficher();
+    if (u) { synchroniser(); if (FB.ecouter) FB.ecouter(() => synchroniser()); }
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - compte.dernier > 15000) synchroniser(); });
+  addEventListener("online", () => synchroniser());
+}
+async function seConnecter() {
+  if (!authent) return dire(compte.erreur || "La connexion se prépare, réessaie dans un instant.");
+  try { const g = new FB.GoogleAuthProvider(); g.setCustomParameters({ prompt: "select_account" }); await FB.signInWithPopup(authent, g); dire("Tu es connecté. Tes pièces arrivent…"); }
+  catch (x) { if (!["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(x.code)) dire(expliquer(x)); }
+}
+async function seDeconnecter(force) {
+  await synchroniser();
+  if (!force && (enAttente().length || tenuesModifiees())) return "attente";
+  const uid = compte.qui; compte.qui = null; await FB.signOut(authent).catch(() => { compte.qui = uid; });
+  if (compte.qui) return dire("La déconnexion a échoué, réessaie.");
+  // les données du compte ne restent pas sur un appareil déconnecté
+  locales.clear(); photos.clear(); etat.gardees = [];
+  for (const n of ["pieces", "photos"]) await enBase(n, "readwrite", s => s.clear()).catch(() => {});
+  try { ["vestiaire-tenues", "vestiaire-tenues-maj", "vestiaire-tenues-synchro"].forEach(k => localStorage.removeItem(k)); } catch { /* rien à effacer */ }
+  rebatir(); afficherCompte(); afficher(); dire("Tu es déconnecté. Tes données restent dans ton compte.");
+}
+
+/* ---------- Tenues gardées ---------- */
+const cleTenue = t => ORDRE.map(p => t[p] || "").join("|");
+const tenuesModifiees = () => lire("vestiaire-tenues-maj", 0) > lire("vestiaire-tenues-synchro", 0);
+function garderTenues() {
+  const ok = ecrire("vestiaire-tenues", etat.gardees); ecrire("vestiaire-tenues-maj", Date.now());
+  if (compte.qui) synchroniser(); return ok;
+}
+async function echangerTenues(uid) {
+  const d = FB.doc(bd, "utilisateurs", uid, "reglages", "tenues"), s = await FB.getDoc(d), r = s.exists() ? s.data() : { liste: [], maj: 0 };
+  const synchro = lire("vestiaire-tenues-synchro", 0), maj = lire("vestiaire-tenues-maj", 0);
+  const ici = maj > synchro || (!synchro && etat.gardees.length > 0), ailleurs = r.maj > synchro;
+  if (!ici && !ailleurs) return false;
+  let liste = ici ? etat.gardees : r.liste, quand = r.maj;
+  if (ici && ailleurs) { const vues = new Set(); liste = [...etat.gardees, ...r.liste].filter(t => !vues.has(cleTenue(t)) && vues.add(cleTenue(t))); }
+  if (ici) { quand = Math.max(Date.now(), r.maj + 1); const envoyee = etat.gardees; await FB.setDoc(d, { liste: JSON.parse(JSON.stringify(liste)), maj: quand }); if (envoyee !== etat.gardees || lire("vestiaire-tenues-maj", 0) !== maj) { compte.encore = true; if (!ailleurs) return false; } }
+  if (compte.qui?.uid !== uid) return false;
+  etat.gardees = liste; ecrire("vestiaire-tenues", liste); ecrire("vestiaire-tenues-synchro", quand); if (!compte.encore) ecrire("vestiaire-tenues-maj", quand);
+  return ailleurs;
+}
+
+/* ---------- Pièces et photos ---------- */
+const TAILLE_MAX = 900000; // une fiche Firestore pèse au plus 1 Mio
+async function alleger(url) {
+  if (url.length <= TAILLE_MAX) return url;
+  const img = new Image(); img.src = url; await img.decode();
+  const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext("2d").drawImage(img, 0, 0);
+  return encoder(c, !url.startsWith("data:image/jpeg"), TAILLE_MAX);
+}
+let file = Promise.resolve();
+function synchroniser() { return file = file.then(echanger, echanger); }
+async function echanger() {
+  if (!compte.qui || !bd) return;
+  const uid = compte.qui.uid, col = FB.collection(bd, "utilisateurs", uid, "pieces"), docPhoto = id => FB.doc(bd, "utilisateurs", uid, "photos", id);
+  const encoreLa = () => compte.qui?.uid === uid;
+  compte.enCours = true; compte.encore = false; let change = false;
+  try {
+    const loin = new Map((await FB.getDocs(col)).docs.map(d => [d.id, d.data()]));
+    for (const [id, r] of loin) { // du compte vers cet appareil
+      const l = locales.get(id); if (l && l.maj >= r.maj) continue;
+      if (r.photoMaj && photos.get(id)?.maj !== r.photoMaj) {
+        const p = await FB.getDoc(docPhoto(id)); if (!encoreLa()) return;
+        if (p.exists()) { const v = { origine: p.data().image, sansFond: null, coupe: null, maj: r.photoMaj }; photos.set(id, v); await enBase("photos", "readwrite", s => s.put(v, id)).catch(() => {}); }
+      } else if (!r.photoMaj && photos.has(id)) { photos.delete(id); await enBase("photos", "readwrite", s => s.delete(id)).catch(() => {}); }
+      if (locales.get(id) !== l) { compte.encore = true; continue; } // modifiée ici entre-temps
+      const v = { ...r, synchro: true }; locales.set(id, v); await enBase("pieces", "readwrite", s => s.put(v, id)).catch(() => {}); change = true;
+    }
+    for (const v of enAttente()) { // de cet appareil vers le compte
+      const p = photos.get(v.id), r = loin.get(v.id);
+      if (p && v.photoMaj && r?.photoMaj !== v.photoMaj) await FB.setDoc(docPhoto(v.id), { image: await alleger(p.sansFond || p.origine), maj: v.photoMaj });
+      const e = JSON.parse(JSON.stringify(v)); delete e.synchro; delete e.publie;
+      await FB.setDoc(FB.doc(bd, "utilisateurs", uid, "pieces", v.id), e); if (!encoreLa()) return;
+      if (locales.get(v.id) === v) { v.synchro = true; await enBase("pieces", "readwrite", s => s.put(v, v.id)).catch(() => {}); } else compte.encore = true;
+    }
+    if (await echangerTenues(uid)) change = true;
+    compte.dernier = Date.now(); compte.erreur = "";
+  } catch (x) { compte.erreur = expliquer(x); } finally { compte.enCours = false; }
+  if (!encoreLa()) return;
+  if (change) rebatir();
+  if (change || ["pieces", "envies"].includes(courante())) afficher();
+  if (compte.erreur) return dire(`${compte.erreur} Tes changements restent sur cet appareil.`);
+  if (compte.encore) return echanger();
+}
+function ouvrirCompte() {
+  const n = enAttente().length + (tenuesModifiees() ? 1 : 0);
+  formulaire.innerHTML = `<div class="ajout seul"><h2>Mon compte</h2><p>Connecté avec ${esc(compte.qui.email)}.</p>
+    <p>${compte.erreur ? esc(compte.erreur) : n ? `${n} changement${n > 1 ? "s" : ""} pas encore sauvegardé${n > 1 ? "s" : ""}.` : compte.dernier ? `Tout est sauvegardé. Dernier échange à ${new Date(compte.dernier).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}.` : "Échange en cours."}</p>
+    <div class="fin"><button class="plein" type="button" data-geste="synchroniser">Synchroniser maintenant</button><button class="contour" type="button" data-geste="deconnecter">Se déconnecter</button><button class="lien" type="button" data-geste="annuler">Fermer</button></div></div>`;
+  if (fiche.open) fiche.close(); if (!formulaire.open) formulaire.showModal();
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-geste]"); if (!b) return;
+  if (b.dataset.geste === "compte") compte.qui ? ouvrirCompte() : seConnecter();
+  if (b.dataset.geste === "synchroniser") { b.disabled = true; await synchroniser(); if (formulaire.open) formulaire.close(); if (!compte.erreur) dire("Tout est à jour."); }
+  if (b.dataset.geste === "deconnecter") {
+    const force = b.dataset.force; b.disabled = true;
+    if (await seDeconnecter(force) === "attente") { b.disabled = false; b.dataset.force = 1; b.textContent = "Se déconnecter et perdre ces changements"; return dire("Certains changements ne sont pas encore sauvegardés."); }
+    if (formulaire.open) formulaire.close();
+  }
+});
+afficherCompte(); afficher(); chargementLocal.then(demarrerCompte);
+</script>
+</body>
+</html>
