@@ -55,6 +55,7 @@ h3{font-size:18px}
 .bande.baskets,.bande.chaussures,.bande.bottines,.bande.acc{flex-grow:2;flex-basis:112px;min-height:112px}
 .vue{background:var(--sol);position:relative;overflow:hidden}
 .vue>svg,.vue img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.vue img[data-cadre]{visibility:hidden}
 .vue img.coupe{inset:0 5% auto;height:94%;object-position:top}
 .vue img.portee{object-position:bottom;inset:0;width:100%;height:100%;object-fit:cover}
 .bande.vide{--c:#fff;--t:var(--encre);border-bottom:1px solid var(--trait);border-top:1px solid var(--trait);flex-grow:2}
@@ -681,8 +682,9 @@ const HEX = h => /^#[0-9a-f]{6}$/i.test(h) ? h : "#999999";
 const ratees = new Set(); // photos introuvables : on dessine la pièce à la place
 function image(v, fiche) {
   const mienne = photos.get(v.id);
-  if (mienne) return `<img src="${mienne.sansFond || mienne.origine}" alt="${esc(v.nom)}">`;
+  if (mienne) return balise(mienne.sansFond || mienne.origine, v.nom);
   const photo = (fiche && v.photoFiche) || v.photo;
+  if (photo && !ratees.has(photo) && photo === v.photo && !v.coupeHaut) return balise(photo, v.nom, ` data-piece="${esc(v.id)}"`);
   if (photo && !ratees.has(photo)) return `<img${photo !== v.photo ? ' class="portee"' : v.coupeHaut ? ' class="coupe"' : ""} src="${esc(photo)}" alt="${esc(v.nom)}" data-piece="${esc(v.id)}">`;
   const f = FORMES[v.type] || FORMES.tshirt, trait = lab(HEX(v.hex))[0] > 32 ? "rgb(0 0 0/.42)" : "rgb(255 255 255/.5)";
   return `<svg viewBox="0 0 100 118" aria-hidden="true"><path d="${f[0]}" fill="${HEX(v.hex)}" stroke="rgb(0 0 0/.28)" stroke-width=".8" stroke-linejoin="round"/><path d="${f[1]}" fill="none" stroke="${trait}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -742,6 +744,48 @@ async function changerPhoto(id, fichier) {
   const l = locales.get(id), seule = l ? !!l.photoSeule : true;
   const garde = await garderPhoto(id, p) && await noter({ ...trouver(id), photoSeule: seule });
   afficher(); ouvrirFiche(id); apresChangement(garde, "Photo changée");
+}
+
+/* ---------- Taille standard des photos ----------
+   Chaque photo est montrée dans le même cadre. Les marges vides (transparentes ou d'une couleur unie) sont coupées,
+   puis le vêtement est agrandi ou réduit pour remplir le cadre. Une photo avec un vrai décor remplit tout le cadre.
+   La photo d'origine n'est pas modifiée : changer CADRE suffit pour changer la taille partout. */
+const CADRE = { l: 800, h: 896, plein: .96 }; // plein = part du cadre occupée par le vêtement
+const cadres = new Map(); // adresse de la photo -> { n, url } ; url = null tant que ce n'est pas prêt
+let fileCadres = Promise.resolve();
+function balise(src, alt, attributs = "") {
+  let c = cadres.get(src);
+  if (!c) { cadres.set(src, c = { n: cadres.size + 1, url: null }); fileCadres = fileCadres.then(() => cadrer(src, c)); }
+  return `<img src="${esc(c.url || src)}" alt="${esc(alt)}"${c.url ? "" : ` data-cadre="${c.n}"`}${attributs}>`;
+}
+async function cadrer(src, c) {
+  try {
+    const img = new Image(); img.src = src; await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight, z = zoneUtile(img, w, h), t = toileDe(CADRE.l, CADRE.h), x = t.getContext("2d");
+    const f = z ? Math.min(CADRE.l * CADRE.plein / z.l, CADRE.h * CADRE.plein / z.h) : Math.max(CADRE.l / w, CADRE.h / h), u = z || { x: 0, y: 0, l: w, h };
+    if (z?.fond) { x.fillStyle = z.fond; x.fillRect(0, 0, CADRE.l, CADRE.h); }
+    x.imageSmoothingQuality = "high"; x.drawImage(img, u.x, u.y, u.l, u.h, (CADRE.l - u.l * f) / 2, (CADRE.h - u.h * f) / 2, u.l * f, u.h * f);
+    const b = await new Promise(ok => t.toBlob(ok, "image/webp", .9)); c.url = b ? URL.createObjectURL(b) : src;
+  } catch { c.url = src; /* photo illisible ou venant d'un autre site : on la montre telle quelle */ }
+  document.querySelectorAll(`img[data-cadre="${c.n}"]`).forEach(i => { i.src = c.url; i.removeAttribute("data-cadre"); });
+}
+/* Où est le vêtement dans la photo ? null si le fond n'est pas uni. */
+function zoneUtile(img, w, h) {
+  const f = Math.min(1, 320 / Math.max(w, h)), t = toileDe(w * f, h * f), W = t.width, H = t.height, x = t.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, bord = [];
+  for (let i = 0; i < W; i++) bord.push(i, (H - 1) * W + i); for (let j = 1; j < H - 1; j++) bord.push(j * W, j * W + W - 1);
+  let fond = null, plein = i => d[i * 4 + 3] > 40;
+  if (bord.filter(i => d[i * 4 + 3] < 40).length < bord.length * .2) {
+    const m = [0, 1, 2].map(k => bord.map(i => d[i * 4 + k]).sort((a, b) => a - b)[bord.length >> 1]), loin = i => Math.max(...m.map((v, k) => Math.abs(d[i * 4 + k] - v)));
+    if (bord.filter(i => loin(i) <= 12).length < bord.length * .6) return null;
+    fond = `rgb(${m.join()})`; plein = i => loin(i) > 12;
+  }
+  const lignes = new Array(H).fill(0), colonnes = new Array(W).fill(0);
+  for (let i = 0; i < W * H; i++) if (plein(i)) { lignes[i / W | 0]++; colonnes[i % W]++; }
+  const vu = n => n > 1, y0 = lignes.findIndex(vu), y1 = lignes.findLastIndex(vu), x0 = colonnes.findIndex(vu), x1 = colonnes.findLastIndex(vu); // un point isolé ne compte pas
+  if (y0 < 0 || x0 < 0 || (x1 - x0) * (y1 - y0) < W * H * .01) return { x: 0, y: 0, l: w, h, fond };
+  const X = Math.max(0, x0 - 1) * w / W, Y = Math.max(0, y0 - 1) * h / H;
+  return { x: X, y: Y, l: Math.min(W, x1 + 2) * w / W - X, h: Math.min(H, y1 + 2) * h / H - Y, fond };
 }
 
 /* ---------- Pages ---------- */
@@ -1029,7 +1073,7 @@ function choisirCouleur(hex) {
 }
 async function photoSaisie(fichier) {
   const s = saisie, p = await preparerPhoto(fichier); if (!p || s !== saisie) return;
-  s.photo = p; $("apercu").innerHTML = `<img src="${p.origine}" alt="">`;
+  s.photo = p; $("apercu").innerHTML = balise(p.origine, "");
   formulaire.querySelector(".depot .lien").textContent = "Changer la photo";
   $("f-teintes").innerHTML = p.teintes.map(h => `<button type="button" data-teinte="${h}" style="background:${h}" aria-label="${nomCouleur(h)}" title="${nomCouleur(h)}"></button>`).join("");
   if (p.teintes[0] && !s.id) choisirCouleur(p.teintes[0]);
