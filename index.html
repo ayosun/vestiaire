@@ -245,6 +245,12 @@ dialog::backdrop{background:rgb(30 34 38/.55)}
 .filtres button.mode-double{margin-left:auto}
 @media (max-width:640px){.ajout:not(.seul){grid-template-columns:minmax(0,1fr)}.photos{grid-column:1;grid-row:auto}.filtres button.mode-double{margin-left:0}}
 @media (max-width:560px){.detail.double{grid-template-columns:1fr}.detail.double .vue{min-height:290px}}
+.legende-piece{display:block;margin-top:8px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.couleurs-piece{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#f-teintes button{position:relative}
+#f-teintes button[aria-pressed=false]{opacity:.28}
+#f-teintes:empty{display:none}
+@media (max-width:640px){.legende-piece{font-size:13px}}
 </style>
 </head>
 <body>
@@ -448,9 +454,11 @@ window.REGLAGES = {
 </script>
 <script>
 /* Vide : tu ajoutes tes pièces depuis le site. Tu peux aussi en écrire ici à la main, un bloc par pièce.
-   type    : tshirt, polo, chemise, pull, sweat, gilet, veste, manteau, pantalon, jean, short,
+   type    : tshirt, maillot (de foot), polo, chemise, pull, sweat, gilet, veste, manteau, pantalon, jean, short,
              baskets, chaussures, bottines, bonnet, casquette, echarpe, sac
-   hex     : couleur dominante, relevée sur la photo
+   hex     : couleur dominante, relevée sur la photo : c'est elle qui sert à composer les tenues
+   hexes   : facultatif, toutes les couleurs, la dominante en premier
+   club, joueur : pour un maillot de foot, par exemple "Palermo" et "Pastore 27" ; saison : "2010-2011"
    meteo   : froid, doux, chaud (une ou plusieurs)
    motif   : true si la pièce est rayée, à carreaux, imprimée
    photo   : "photos/nom-du-fichier.webp", de préférence détourée (sinon le site dessine la pièce)
@@ -471,7 +479,7 @@ const PRINCIPALES = REGLAGES.couleursPrincipales || [], SECONDAIRES = REGLAGES.c
 const PLACES = {
   veste: { nom: "Veste ou manteau", ajouter: "Ajouter une veste ou un manteau", types: ["veste", "manteau"] },
   pull: { nom: "Pull", ajouter: "Ajouter un pull", types: ["pull", "sweat", "gilet"] },
-  haut: { nom: "Haut", types: ["tshirt", "polo", "chemise"] },
+  haut: { nom: "Haut", types: ["tshirt", "maillot", "polo", "chemise"] },
   bas: { nom: "Bas", types: ["pantalon", "jean", "short"] },
   chaussures: { nom: "Chaussures", types: ["baskets", "chaussures", "bottines"] },
   accessoire: { nom: "Accessoires", ajouter: "Ajouter un accessoire", types: ["bonnet", "casquette", "echarpe", "sac"] },
@@ -698,6 +706,7 @@ const FORMES = {
   echarpe: ["M34 10h32l2 24-10 6 6 64H46l-4-60-8-6z", "M34 34c8 8 24 8 34 0M47 94h16M50 104v6M56 104v6M62 104v6"],
   sac: ["M18 42h64l6 62H12z", "M34 54V32c0-20 32-20 32 0v22"],
 };
+FORMES.maillot = FORMES.tshirt;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const HEX = h => /^#[0-9a-f]{6}$/i.test(h) ? h : "#999999";
 const ratees = new Set(); // photos introuvables : on dessine la pièce à la place
@@ -870,7 +879,7 @@ function bandes() {
     if (!v) return `<section class="bande vide"><div class="vue"></div><div class="dire"><div><h2>${PLACES[p].nom}</h2><p>${PIECES.some(x => placeDe(x.type) === p) ? "Tu n'as rien ici qui aille avec cette combinaison." : "Rien dans ton vestiaire pour l'instant."}</p></div><button class="contour" data-geste="ajouter" data-type="${PLACES[p].types[0]}">Ajouter</button></div></section>`;
     return `<section class="bande ${esc(v.type)} ${p === "accessoire" ? "acc" : ""}" ${teinte(v.hex)}>
       <div class="vue">${image(v)}</div>
-      <div class="dire"><div><h2>${esc(v.nom)}</h2><p>${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
+      <div class="dire"><div><h2>${esc(v.nom)}</h2><p>${esc(infos(v))}</p></div>
       <div class="gestes">
         <button data-geste="avant" data-place="${p}" aria-label="${PLACES[p].nom} : pièce précédente" title="Pièce précédente">${icone("gauche")}</button>
         <button data-geste="apres" data-place="${p}" aria-label="${PLACES[p].nom} : pièce suivante" title="Pièce suivante">${icone("droite")}</button>
@@ -898,7 +907,7 @@ function pageTenue() {
 }
 /* Je choisis : une rangée par place, tu prends une pièce dans chacune */
 const ORDRE_CHOIX = ["haut", "pull", "veste", "bas", "chaussures", "accessoire"];
-const TITRE_CHOIX = { haut: "T-shirts et chemises", pull: "Pulls et sweats", veste: "Vestes et manteaux", bas: "Pantalons et shorts", chaussures: "Chaussures", accessoire: "Accessoires" };
+const TITRE_CHOIX = { haut: "T-shirts, maillots et chemises", pull: "Pulls et sweats", veste: "Vestes et manteaux", bas: "Pantalons et shorts", chaussures: "Chaussures", accessoire: "Accessoires" };
 function pageChoix(bas) {
   const prises = ORDRE_CHOIX.map(p => etat.choix[p]).filter(Boolean), autres = p => ORDRE_CHOIX.filter(q => q !== p).map(q => etat.choix[q]).filter(Boolean).map(v => v.hex);
   const rangees = ORDRE_CHOIX.map(p => {
@@ -922,8 +931,8 @@ function pageChoix(bas) {
   </aside></div>`;
 }
 /* Rangées par type, puis par couleur : les vives dans l'ordre de l'arc-en-ciel, puis les neutres du clair au foncé */
-const PLURIEL = { tshirt: "T-shirts", polo: "Polos", chemise: "Chemises", pull: "Pulls", sweat: "Sweats", gilet: "Gilets", veste: "Vestes", manteau: "Manteaux", pantalon: "Pantalons", jean: "Jeans", short: "Shorts", baskets: "Baskets", chaussures: "Chaussures", bottines: "Bottines", bonnet: "Bonnets", casquette: "Casquettes", echarpe: "Écharpes", sac: "Sacs" };
-const RANGEMENT = ["tshirt", "polo", "chemise", "pull", "sweat", "gilet", "veste", "manteau", "jean", "pantalon", "short", "baskets", "chaussures", "bottines", "bonnet", "casquette", "echarpe", "sac"];
+const PLURIEL = { tshirt: "T-shirts", maillot: "Maillots de foot", polo: "Polos", chemise: "Chemises", pull: "Pulls", sweat: "Sweats", gilet: "Gilets", veste: "Vestes", manteau: "Manteaux", pantalon: "Pantalons", jean: "Jeans", short: "Shorts", baskets: "Baskets", chaussures: "Chaussures", bottines: "Bottines", bonnet: "Bonnets", casquette: "Casquettes", echarpe: "Écharpes", sac: "Sacs" };
+const RANGEMENT = ["tshirt", "maillot", "polo", "chemise", "pull", "sweat", "gilet", "veste", "manteau", "jean", "pantalon", "short", "baskets", "chaussures", "bottines", "bonnet", "casquette", "echarpe", "sac"];
 const teinteDe = hex => { const [L, a, b] = lab(hex); return neutre(hex) || chroma(hex) < 12 ? 1000 - L : (Math.atan2(b, a) * 180 / Math.PI + 90 + 360) % 360; };
 const grille = l => RANGEMENT.map(t => { const p = l.filter(v => v.type === t).sort((a, b) => teinteDe(a.hex) - teinteDe(b.hex)); return p.length ? `<section class="rayon"><h2>${PLURIEL[t]}</h2><ul>${p.map(carte).join("")}</ul></section>` : ""; }).join("");
 function pagePieces() {
@@ -942,7 +951,10 @@ function pageEnvies() {
   ${a.length || b.length ? `${nuancier("Principales", a)}${nuancier("Secondaires", b)}` : `<p class="intro">Ton vestiaire contient déjà toutes tes couleurs.</p>`}</section></div>`;
 }
 const nuancier = (titre, l) => l.length ? `<section class="groupe"><h3>${titre}</h3><ul class="nuancier">${l.map(v => `<li ${teinte(v.hex)}>${esc(v.couleur || v.nom)}</li>`).join("")}</ul></section>` : "";
-const carte = v => `<li${etat.double && aDos(v) ? ' class="double"' : ""}><button class="piece" data-geste="fiche" data-id="${esc(v.id)}" title="${esc(v.nom)}" aria-label="${esc([v.nom, v.couleur].filter(Boolean).join(", "))}"><span class="vue">${etat.double && aDos(v) ? imageDuo(v) : image(v)}</span></button></li>`;
+/* Sous la photo : le club puis le flocage pour un maillot, la marque sinon */
+const legende = v => (v.type === "maillot" ? [v.club || v.marque, v.joueur, v.saison] : [v.marque]).filter(Boolean);
+const infos = v => [v.joueur, v.saison, v.couleur, v.marque].filter(Boolean).join(", ");
+const carte = v => `<li${etat.double && aDos(v) ? ' class="double"' : ""}><button class="piece" data-geste="fiche" data-id="${esc(v.id)}" aria-label="${esc([v.nom, infos(v)].filter(Boolean).join(", "))}"><span class="vue">${etat.double && aDos(v) ? imageDuo(v) : image(v)}</span>${legende(v).length ? `<span class="legende-piece">${legende(v).map(esc).join("<br>")}</span>` : ""}</button></li>`;
 const boutonDouble = l => l.some(aDos) ? `<button class="mode-double" data-geste="double" aria-pressed="${etat.double}">Voir devant et dos</button>` : "";
 function pageCouleurs() {
   const palette = []; PIECES.forEach(v => { if (!palette.some(p => ecart(p.hex, v.hex) < 7)) palette.push(v); });
@@ -963,8 +975,8 @@ function ouvrirFiche(id) {
   const lien = /^https?:\/\//i.test(v.lien || "") ? `<a href="${esc(v.lien)}" target="_blank" rel="noopener">Voir l'article</a>` : "";
   if (fiche.contains(annonce)) document.body.append(annonce);
   if (formulaire.contains(annonce)) document.body.append(annonce);
-  fiche.innerHTML = `<div class="detail${aDos(v) ? " double" : ""}" ${teinte(v.hex)}><div class="vue">${aDos(v) ? imageDuo(v) : image(v, true)}</div><div class="corps"><div><h2>${esc(v.nom)}</h2><p class="doux">${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
-  ${PIECES.length > (v.souhait ? 0 : 1) ? `<p>Va avec ${mariees} ${v.souhait ? "" : "autre"}${!v.souhait && mariees > 1 ? "s" : ""} pièce${mariees > 1 ? "s" : ""} de ton vestiaire.</p>` : ""}${v.souhait ? (rangCouleur(v.hex) && !PIECES.some(x => PALETTE.some(c => dansPalette([c], x.hex) && dansPalette([c], v.hex))) ? "<p>C'est une de tes couleurs, et tu ne l'as pas encore.</p>" : "") : `<p class="doux">Météo : ${(v.meteo || Object.keys(METEO)).map(m => METEO[m].nom.toLowerCase()).join(", ")}</p>`}${v.note ? `<p>${esc(v.note)}</p>` : ""}${lien}
+  fiche.innerHTML = `<div class="detail${aDos(v) ? " double" : ""}" ${teinte(v.hex)}><div class="vue">${aDos(v) ? imageDuo(v) : image(v, true)}</div><div class="corps"><div><h2>${esc(v.nom)}</h2>${[v.joueur, v.saison, v.marque].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}<p class="doux">${esc(v.couleur)}</p><p class="couleurs-piece">${(v.hexes || [v.hex]).map(h => `<span class="pastille" style="background:${HEX(h)}"></span>`).join("")}</p></div>
+  ${PIECES.length > (v.souhait ? 0 : 1) ? `<p>Va avec ${mariees} ${v.souhait ? "" : "autre"}${!v.souhait && mariees > 1 ? "s" : ""} pièce${mariees > 1 ? "s" : ""} de ton vestiaire.</p>` : ""}${v.souhait ? (rangCouleur(v.hex) && !PIECES.some(x => PALETTE.some(c => dansPalette([c], x.hex) && dansPalette([c], v.hex))) ? "<p>C'est une de tes couleurs, et tu ne l'as pas encore.</p>" : "") : ""}${v.note ? `<p>${esc(v.note)}</p>` : ""}${lien}
   <div class="photo-choix"><label class="lien">Changer la photo<input type="file" accept="image/*" data-photo="${esc(v.id)}"></label><label class="lien">${aDos(v) ? "Changer le dos" : "Ajouter le dos"}<input type="file" accept="image/*" data-photo="${esc(v.id)}" data-face="dos"></label><button class="lien" data-geste="modifier" data-id="${esc(v.id)}">Modifier</button><button class="lien" data-geste="supprimer" data-id="${esc(v.id)}">Supprimer</button></div>
   ${v.souhait ? `<button class="plein" data-geste="achete" data-id="${esc(v.id)}">Je l'ai acheté</button>` : `<button class="plein" data-geste="avec" data-id="${esc(v.id)}">Faire une tenue avec</button>`}<button class="lien" data-geste="fermer">Fermer</button></div></div>`;
   if (!fiche.open) fiche.showModal();
@@ -1032,7 +1044,7 @@ addEventListener("hashchange", () => { afficher(); scrollTo(0, 0); });
    dans ajouts.js et photos/ si GitHub est relié. */
 const formulaire = document.getElementById("formulaire");
 const TYPES = {
-  tshirt: ["T-shirt", "fdc"], polo: ["Polo", "dc"], chemise: ["Chemise", "fdc"], pull: ["Pull", "fd"], sweat: ["Sweat", "fd"], gilet: ["Gilet", "fd"],
+  tshirt: ["T-shirt", "fdc"], maillot: ["Maillot de foot", "fdc"], polo: ["Polo", "dc"], chemise: ["Chemise", "fdc"], pull: ["Pull", "fd"], sweat: ["Sweat", "fd"], gilet: ["Gilet", "fd"],
   veste: ["Veste", "d"], manteau: ["Manteau", "f"], pantalon: ["Pantalon", "fdc"], jean: ["Jean", "fd"], short: ["Short", "c"],
   baskets: ["Baskets", "fdc"], chaussures: ["Chaussures", "fdc"], bottines: ["Bottines", "fd"], bonnet: ["Bonnet", "f"], casquette: ["Casquette", "dc"], echarpe: ["Écharpe", "f"], sac: ["Sac", "fdc"],
 };
@@ -1101,13 +1113,36 @@ function teintesDe(toile, detouree) {
   return groupes.slice(0, 5).map(g => g.hex);
 }
 
+/* Toutes les couleurs du vêtement, la plus présente en premier. Les ombres d'une même couleur sont regroupées. */
+async function couleursPhoto(src) {
+  const t = await isoler(src), f = Math.min(1, 220 / Math.max(t.width, t.height)), c = toileDe(t.width * f, t.height * f), W = c.width, H = c.height, x = c.getContext("2d", { willReadFrequently: true });
+  x.imageSmoothingQuality = "high"; x.drawImage(t, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, tas = new Map();
+  let vides = 0; for (let i = 3; i < d.length; i += 4) vides += d[i] < 40;
+  const bord = vides < W * H * .02 ? .22 : 0; let total = 0; // photo avec un décor : on ne regarde que le milieu
+  for (let j = Math.round(H * bord); j < H * (1 - bord); j++) for (let i = Math.round(W * bord); i < W * (1 - bord); i++) {
+    const k = (j * W + i) * 4; if (d[k + 3] < 220) continue;
+    const cle = (d[k] >> 4) * 256 + (d[k + 1] >> 4) * 16 + (d[k + 2] >> 4), g = tas.get(cle) || [0, 0, 0, 0]; g[0]++; g[1] += d[k]; g[2] += d[k + 1]; g[3] += d[k + 2]; tas.set(cle, g); total++;
+  }
+  const hexDe = g => "#" + [1, 2, 3].map(i => Math.round(g[i] / g[0]).toString(16).padStart(2, "0")).join("");
+  const parente = (a, b) => {
+    if (ecart(a, b) < 13) return true;
+    const [L1, a1, b1] = lab(a), [L2, a2, b2] = lab(b), c1 = Math.hypot(a1, b1), c2 = Math.hypot(a2, b2), dL = Math.abs(L1 - L2);
+    if (c1 < 9 && c2 < 9) return dL < 22; if (c1 < 9 || c2 < 9) return false;
+    let t = Math.abs(Math.atan2(b1, a1) - Math.atan2(b2, a2)) * 180 / Math.PI; if (t > 180) t = 360 - t; return t < 20 && dL < 30;
+  };
+  let groupes = [];
+  [...tas.values()].sort((p, q) => q[0] - p[0]).forEach(g => { const hex = hexDe(g), k = groupes.find(k => parente(k.hex, hex)); if (k) for (let i = 0; i < 4; i++) k.s[i] += g[i]; else groupes.push({ hex, s: [...g] }); });
+  groupes = groupes.filter(g => g.s[0] >= total * .02).sort((p, q) => q.s[0] - p.s[0]);
+  const vus = new Set(); return groupes.map(g => hexDe(g.s)).filter(h => !vus.has(nomCouleur(h)) && vus.add(nomCouleur(h))).slice(0, 7);
+}
+
 /* ---------- Formulaire ---------- */
 let saisie = null;
 const mets = l => Object.keys(METEO).filter(m => l.includes(m[0]));
 function ouvrirAjout(type = "tshirt", id = null, souhait = false) {
   const v = id && trouver(id); if (v) souhait = !!v.souhait;
-  saisie = { id, souhait, photo: null, teintes: [], meteoTouchee: !!v, nomTouche: !!v };
-  const t = v ? v.type : type, meteo = v ? v.meteo || Object.keys(METEO) : mets(TYPES[t][1]);
+  saisie = { id, souhait, photo: null, couleurs: [] }; // couleurs : [{ hex, prise }], la dominante en premier
+  const t = v ? v.type : type;
   formulaire.innerHTML = `<form class="ajout" method="dialog" novalidate>
     <h2>${v ? souhait ? "Modifier le coup de cœur" : "Modifier la pièce" : souhait ? "Ajouter un coup de cœur" : "Ajouter une pièce"}</h2>
     <div class="photos">
@@ -1118,25 +1153,35 @@ function ouvrirAjout(type = "tshirt", id = null, souhait = false) {
     </div>
     <div class="champs">
       <label>Type<select id="f-type">${ORDRE.map(p => `<optgroup label="${PLACES[p].nom}">${PLACES[p].types.map(k => `<option value="${k}"${k === t ? " selected" : ""}>${TYPES[k][0]}</option>`).join("")}</optgroup>`).join("")}</select></label>
-      <fieldset><legend>Couleur principale</legend><div class="teintes"><span id="f-teintes"></span><label class="libre"><input type="color" id="f-hex" value="${v ? HEX(v.hex) : "#8c8f92"}"><span>Autre</span></label></div>
-        <input id="f-couleur" aria-label="Nom de la couleur" value="${esc(v ? v.couleur : "")}" placeholder="Nom de la couleur" maxlength="40"></fieldset>
-      <label>Nom<input id="f-nom" value="${esc(v ? v.nom : "")}" placeholder="${TYPES[t][0]}" maxlength="60"></label>
+      <fieldset><legend>Couleurs</legend><div class="teintes"><span id="f-teintes"></span><label class="libre"><input type="color" id="f-hex" value="#8c8f92"><span>Ajouter</span></label></div>
+        <p class="doux" id="f-noms"></p></fieldset>
+      <label data-maillot${t === "maillot" ? "" : " hidden"}>Club ou équipe nationale<input id="f-club" value="${esc(v ? v.club : "")}" placeholder="Palermo" maxlength="60"></label>
+      <label data-maillot${t === "maillot" ? "" : " hidden"}>Flocage<input id="f-joueur" value="${esc(v ? v.joueur : "")}" placeholder="Pastore 27" maxlength="40"></label>
+      <label data-maillot${t === "maillot" ? "" : " hidden"}>Saison<input id="f-saison" value="${esc(v ? v.saison : "")}" placeholder="2024-2025" maxlength="20"></label>
       <label>Marque<input id="f-marque" value="${esc(v ? v.marque : "")}" placeholder="Facultatif" maxlength="60"></label>
-      <fieldset${souhait ? " hidden" : ""}><legend>Météo</legend><div class="cases">${Object.entries(METEO).map(([k, m]) => `<label><input type="checkbox" name="meteo" value="${k}"${meteo.includes(k) ? " checked" : ""}>${m.nom}</label>`).join("")}</div></fieldset>
-      <label class="case"${souhait ? " hidden" : ""}><input type="checkbox" id="f-motif"${v?.motif ? " checked" : ""}>Rayée, à carreaux ou imprimée</label>
-      <label>Lien de l'article<input id="f-lien" type="url" value="${esc(v ? v.lien : "")}" placeholder="Facultatif"></label>
       <p class="erreur" id="f-erreur" role="alert"></p>
       <div class="fin"><button class="plein" type="submit" value="ok">${v ? "Enregistrer" : souhait ? "Ajouter aux coups de cœur" : "Ajouter au vestiaire"}</button><button class="lien" type="button" data-geste="annuler">Annuler</button></div>
     </div></form>`;
-  saisie.couleurChoisie = !!v;
+  if (v) {
+    saisie.couleurs = (v.hexes || [v.hex]).map(hex => ({ hex, prise: true })); montrerCouleurs();
+    if (!v.hexes) { const p = photos.get(v.id), src = p ? p.sansFond || p.origine : v.photo; if (src) lireCouleurs(src, saisie, true); } // pièce d'avant : on complète avec la photo
+  }
   if (fiche.open) fiche.close();
   formulaire.showModal();
 }
 const $ = id => document.getElementById(id);
-function choisirCouleur(hex) {
-  $("f-hex").value = hex; $("f-couleur").value = nomCouleur(hex); saisie.couleurChoisie = true;
-  formulaire.querySelectorAll("[data-teinte]").forEach(b => b.setAttribute("aria-pressed", b.dataset.teinte === hex));
-  $("f-erreur").textContent = "";
+function montrerCouleurs() {
+  const l = saisie.couleurs; $("f-erreur").textContent = "";
+  $("f-teintes").innerHTML = l.map((c, i) => `<button type="button" data-teinte="${i}" style="background:${HEX(c.hex)}" aria-pressed="${c.prise}" aria-label="${nomCouleur(c.hex)}" title="${nomCouleur(c.hex)}"></button>`).join("");
+  $("f-noms").textContent = l.some(c => c.prise) ? nomsCouleurs(l.filter(c => c.prise).map(c => c.hex)) : l.length ? "Clique sur une couleur pour la garder." : "";
+}
+const nomsCouleurs = l => [...new Set(l.map(nomCouleur))].join(", ");
+async function lireCouleurs(src, s, completer) {
+  let l; try { l = await couleursPhoto(src); } catch { return; }
+  if (s !== saisie) return;
+  const deja = completer ? s.couleurs : s.couleurs.filter(c => c.main); // les couleurs ajoutées à la main restent
+  s.couleurs = [...(completer ? deja : []), ...l.filter(h => !deja.some(c => ecart(c.hex, h) < 14 || nomCouleur(c.hex) === nomCouleur(h))).map(hex => ({ hex, prise: true })), ...(completer ? [] : deja)];
+  montrerCouleurs();
 }
 async function photoSaisie(fichier, face = "devant") {
   const s = saisie, p = await preparerPhoto(fichier); if (!p || s !== saisie) return;
@@ -1146,15 +1191,21 @@ async function photoSaisie(fichier, face = "devant") {
   }
   s.photo = p; $("apercu").innerHTML = balise(p.origine, "");
   formulaire.querySelector(".depot .lien").textContent = "Changer";
-  $("f-teintes").innerHTML = p.teintes.map(h => `<button type="button" data-teinte="${h}" style="background:${h}" aria-label="${nomCouleur(h)}" title="${nomCouleur(h)}"></button>`).join("");
-  if (p.teintes[0] && !s.id) choisirCouleur(p.teintes[0]);
+  await lireCouleurs(p.origine, s);
+}
+/* 24/25, 2024/25 ou 2024 2025 deviennent 2024-2025. Une année seule (Coupe du monde 2006) reste telle quelle. */
+function lireSaison(t) {
+  const m = t.trim().match(/^(\d{4}|\d{2})\s*[-–\/ ]\s*(\d{4}|\d{2})$/); if (!m) return t.trim();
+  const an = a => a.length === 4 ? +a : +a + (+a > 50 ? 1900 : 2000), a = an(m[1]), b = an(m[2]); return b === a + 1 ? `${a}-${b}` : t.trim();
 }
 async function validerSaisie() {
-  const lien = $("f-lien").value.trim(), meteo = [...formulaire.querySelectorAll("[name=meteo]:checked")].map(c => c.value);
-  const err = !saisie.couleurChoisie ? "Ajoute une photo ou choisis une couleur : elle sert à composer les tenues." : !meteo.length ? "Coche au moins une météo." : lien && !/^https?:\/\//i.test(lien) ? "Le lien doit commencer par https://" : "";
-  if (err) return void ($("f-erreur").textContent = err);
-  const type = $("f-type").value, nom = $("f-nom").value.trim() || TYPES[type][0], avant = saisie.id && trouver(saisie.id);
-  const hex = $("f-hex").value.toLowerCase(), v = { ...(avant || { photo: "" }), id: saisie.id || `${slug(nom)}-${Date.now().toString(36)}`, type, nom, marque: $("f-marque").value.trim(), couleur: $("f-couleur").value.trim() || nomCouleur(hex), hex, meteo, motif: $("f-motif").checked, lien };
+  const hexes = saisie.couleurs.filter(c => c.prise).map(c => c.hex.toLowerCase());
+  if (!hexes.length) return void ($("f-erreur").textContent = "Ajoute une photo ou une couleur : elle sert à composer les tenues.");
+  const type = $("f-type").value, avant = saisie.id && trouver(saisie.id), maillot = type === "maillot", club = $("f-club").value.trim(), joueur = $("f-joueur").value.trim();
+  const v = { ...(avant || { photo: "", motif: false, lien: "" }), id: saisie.id || `${slug([club, joueur, $("f-marque").value].join(" ").trim() || TYPES[type][0])}-${Date.now().toString(36)}`, type, nom: maillot && club || TYPES[type][0], marque: $("f-marque").value.trim(), couleur: nomsCouleurs(hexes), hex: hexes[0], hexes };
+  if (!avant || avant.type !== type || !avant.meteo) v.meteo = mets(TYPES[type][1]); // la météo se déduit du type
+  const saison = lireSaison($("f-saison").value); delete v.saison; if (maillot && saison) v.saison = saison;
+  delete v.club; delete v.joueur; if (maillot && club) v.club = club; if (maillot && joueur) v.joueur = joueur;
   delete v.photoSeule; if (saisie.souhait) v.souhait = true; if (!avant) v.cree = Date.now();
   const s = saisie; saisie = null; formulaire.close();
   let ok = true; if (s.photo) ok = await garderPhoto(v.id, s.photo);
@@ -1266,7 +1317,7 @@ function etatEnvoi() { // ligne sous le titre de « Mes pièces »
 /* ---------- Actions ---------- */
 document.addEventListener("click", async e => {
   if (e.target === formulaire) return; // un clic à côté ne fait pas perdre la saisie
-  const t = e.target.closest("[data-teinte]"); if (t && saisie) return choisirCouleur(t.dataset.teinte);
+  const t = e.target.closest("[data-teinte]"); if (t && saisie) { const c = saisie.couleurs[t.dataset.teinte]; c.prise = !c.prise; montrerCouleurs(); return void formulaire.querySelector(`[data-teinte="${t.dataset.teinte}"]`).focus(); }
   const b = e.target.closest("[data-geste]"); if (!b) return;
   const { geste, id, type, souhait } = b.dataset;
   if (geste === "ajouter") ouvrirAjout(type || undefined, null, !!souhait);
@@ -1289,13 +1340,9 @@ formulaire.addEventListener("submit", e => { e.preventDefault(); e.target.id ===
 formulaire.addEventListener("change", e => {
   if (e.target.id === "f-photo" && e.target.files[0]) { const f = e.target.files[0]; photoSaisie(f); e.target.value = ""; }
   if (e.target.id === "f-dos" && e.target.files[0]) { const f = e.target.files[0]; photoSaisie(f, "dos"); e.target.value = ""; }
-  if (e.target.name === "meteo") saisie.meteoTouchee = true;
-  if (e.target.id === "f-type") {
-    $("f-nom").placeholder = TYPES[e.target.value][0];
-    if (!saisie.meteoTouchee) formulaire.querySelectorAll("[name=meteo]").forEach(c => c.checked = mets(TYPES[e.target.value][1]).includes(c.value));
-  }
+  if (e.target.id === "f-hex" && saisie) { saisie.couleurs.push({ hex: e.target.value, prise: true, main: true }); montrerCouleurs(); }
+  if (e.target.id === "f-type") formulaire.querySelectorAll("[data-maillot]").forEach(l => l.hidden = e.target.value !== "maillot");
 });
-formulaire.addEventListener("input", e => { if (e.target.id === "f-hex") choisirCouleur(e.target.value); });
 document.addEventListener("paste", e => {
   const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith("image/")); if (!f) return;
   if (formulaire.open && saisie) { // la case sous la souris, sinon la première case vide
