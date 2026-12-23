@@ -225,6 +225,26 @@ dialog::backdrop{background:rgb(30 34 38/.55)}
 .contour:disabled:hover{background:none}
 .cote.fixe{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
 @media (max-width:1040px){.bandes{min-height:0}.rangee li{flex-basis:96px}.cote.fixe{position:static;max-height:none}.silhouette{min-height:0}.silhouette:empty{display:none}.silhouette span{height:120px}.actions.seul{grid-template-columns:1fr}.modes .choix{max-width:none}}
+
+/* Photo du dos */
+.photos{grid-column:1;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.photos>p{grid-column:1/-1;font-size:14px;text-align:center}
+.photos .depot{grid-column:auto}
+.photos .depot .lien{min-height:0}
+.photos>.lien{grid-column:2}
+.ajout:not(.seul){grid-template-columns:320px minmax(0,1fr)}
+/* une pièce normale prend deux demi-places, une pièce avec dos en prend trois */
+.rayon ul:has(.double){--g:clamp(18px,3vw,46px);grid-auto-flow:dense;grid-template-columns:repeat(auto-fill,minmax(calc((118px - var(--g))/2),1fr));column-gap:var(--g)}
+.rayon ul:has(.double) li{grid-column:span 2}
+.rayon ul:has(.double) li.double{grid-column:span 3}
+.rayon li.double .piece .vue{aspect-ratio:1.5/1.05}
+@media (max-width:640px){.rayon ul:has(.double){--g:14px;grid-template-columns:repeat(8,minmax(0,1fr))}}
+.detail.double{grid-template-columns:2.4fr 1fr}
+.detail.double .vue{min-height:min(620px,78vh)}
+#fiche:has(.double){width:min(1180px,calc(100vw - 32px))}
+.filtres button.mode-double{margin-left:auto}
+@media (max-width:640px){.ajout:not(.seul){grid-template-columns:minmax(0,1fr)}.photos{grid-column:1;grid-row:auto}.filtres button.mode-double{margin-left:0}}
+@media (max-width:560px){.detail.double{grid-template-columns:1fr}.detail.double .vue{min-height:290px}}
 </style>
 </head>
 <body>
@@ -436,6 +456,7 @@ window.REGLAGES = {
    photo   : "photos/nom-du-fichier.webp", de préférence détourée (sinon le site dessine la pièce)
    coupeHaut  : true si le haut du vêtement est coupé sur la photo : elle se cale alors sous la pièce du dessus
    photoFiche : facultatif, autre photo à montrer dans la fiche (portée, par exemple)
+   dos     : facultatif, "photos/nom-du-fichier-dos.webp", photo de l'arrière (flocage)
    lien    : page de l'article
    note    : facultatif, affiché dans la fiche                                                    */
 window.VETEMENTS = [];
@@ -549,7 +570,7 @@ const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); mem
 const mois = new Date().getMonth();
 const etat = {
   meteo: [10, 11, 0, 1, 2].includes(mois) ? "froid" : [5, 6, 7].includes(mois) ? "chaud" : "doux",
-  combo: null, recentes: [], mode: lire("vestiaire-mode", "hasard"), choix: {}, tenue: {}, propositions: [], rang: 0, piece: null,
+  combo: null, recentes: [], mode: lire("vestiaire-mode", "hasard"), double: lire("vestiaire-double", true), choix: {}, tenue: {}, propositions: [], rang: 0, piece: null,
   filtre: "tout", liste: "miennes", couleur: "", gardees: lire("vestiaire-tenues", []),
 };
 const trouver = id => [...PIECES, ...SOUHAITS].find(v => v.id === id);
@@ -689,6 +710,11 @@ function image(v, fiche) {
   const f = FORMES[v.type] || FORMES.tshirt, trait = lab(HEX(v.hex))[0] > 32 ? "rgb(0 0 0/.42)" : "rgb(255 255 255/.5)";
   return `<svg viewBox="0 0 100 118" aria-hidden="true"><path d="${f[0]}" fill="${HEX(v.hex)}" stroke="rgb(0 0 0/.28)" stroke-width=".8" stroke-linejoin="round"/><path d="${f[1]}" fill="none" stroke="${trait}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
+/* Photo du dos (flocage…) : gardée à côté de celle de devant, sous l'identifiant de la pièce suivi de --dos */
+const cleDos = id => id + "--dos", aDos = v => photos.has(cleDos(v.id)) || !!v.dos;
+const adresse = (id, secours) => { const p = photos.get(id); return p ? p.sansFond || p.origine : secours; };
+const imageDuo = v => { const devant = adresse(v.id, v.photo && !ratees.has(v.photo) ? v.photo : ""); return devant ? baliseDuo(devant, adresse(cleDos(v.id), v.dos), `${v.nom}, devant et dos`) : imageDos(v); };
+const imageDos = v => { const p = photos.get(cleDos(v.id)); return balise(p ? p.origine : v.dos, `${v.nom}, dos`); };
 const teinte = hex => `style="--c:${HEX(hex)};--t:${encre(HEX(hex))}"`;
 const bande = hex => `<i style="background:${hex}"${lab(hex)[0] > 92 ? ' class="clair"' : ""}></i>`;
 const planche = n => `<div class="planche" role="img" aria-label="${esc(COMBOS[n].map(i => LIVRE[i].n).join(", "))}">${COMBOS[n].map(i => bande(LIVRE[i].h)).join("")}</div>`;
@@ -739,11 +765,11 @@ async function preparerPhoto(fichier) {
   const transparent = vides > d.length / 4 * .01; if (transparent) c = rogner(c);
   return { origine: encoder(c, transparent), sansFond: null, coupe: null, teintes: teintesDe(c, transparent) };
 }
-async function changerPhoto(id, fichier) {
+async function changerPhoto(id, fichier, face) {
   const p = await preparerPhoto(fichier); if (!p) return;
   const l = locales.get(id), seule = l ? !!l.photoSeule : true;
-  const garde = await garderPhoto(id, p) && await noter({ ...trouver(id), photoSeule: seule });
-  afficher(); ouvrirFiche(id); apresChangement(garde, "Photo changée");
+  const garde = await garderPhoto(face === "dos" ? cleDos(id) : id, p) && await noter({ ...trouver(id), photoSeule: seule });
+  afficher(); ouvrirFiche(id); apresChangement(garde, face === "dos" ? "Photo du dos enregistrée" : "Photo changée");
 }
 
 /* ---------- Taille standard des photos ----------
@@ -757,6 +783,39 @@ function balise(src, alt, attributs = "") {
   let c = cadres.get(src);
   if (!c) { cadres.set(src, c = { n: cadres.size + 1, url: null }); fileCadres = fileCadres.then(() => cadrer(src, c)); }
   return `<img src="${esc(c.url || src)}" alt="${esc(alt)}"${c.url ? "" : ` data-cadre="${c.n}"`}${attributs}>`;
+}
+/* Devant et dos dans une seule image : le dos derrière, en haut à gauche ; le devant par-dessus, en bas à droite */
+const DUO = { x: .64, y: .2 }; // décalage du devant, en part de la largeur et de la hauteur du vêtement
+function baliseDuo(devant, dos, alt) {
+  const cle = devant + "|" + dos; let c = cadres.get(cle);
+  if (!c) { cadres.set(cle, c = { n: cadres.size + 1, url: null }); fileCadres = fileCadres.then(() => cadrerDuo(devant, dos, c)); }
+  return `<img src="${esc(c.url || devant)}" alt="${esc(alt)}"${c.url ? "" : ` data-cadre="${c.n}"`}>`;
+}
+async function cadrerDuo(devant, dos, c) {
+  try {
+    const [a, b] = [await isoler(devant), await isoler(dos)], H = 1000, la = a.width * H / a.height, lb = b.width * H / b.height, l = Math.max(la, lb); // même hauteur pour les deux
+    const L = l * (1 + DUO.x), T = H * (1 + DUO.y), f = Math.min(1600 / L, 1200 / T), t = toileDe(L * f, T * f), x = t.getContext("2d"); // image au plus juste, sans marge
+    x.scale(f, f); x.imageSmoothingQuality = "high";
+    x.drawImage(b, (l - lb) / 2, 0, lb, H); x.drawImage(a, l * DUO.x + (l - la) / 2, H * DUO.y, la, H);
+    const i = await new Promise(ok => t.toBlob(ok, "image/webp", .92)); c.url = i ? URL.createObjectURL(i) : devant;
+  } catch { c.url = devant; }
+  document.querySelectorAll(`img[data-cadre="${c.n}"]`).forEach(i => { i.src = c.url; i.removeAttribute("data-cadre"); });
+}
+/* Le vêtement seul, sans marges. Un fond uni devient transparent pour ne pas cacher l'autre photo ; un vrai décor reste. */
+async function isoler(src) {
+  const img = new Image(); img.src = src; await img.decode();
+  const w = img.naturalWidth, h = img.naturalHeight, z = zoneUtile(img, w, h) || { x: 0, y: 0, l: w, h }, f = Math.min(1, 900 / Math.max(z.l, z.h));
+  const t = toileDe(z.l * f, z.h * f), W = t.width, H = t.height, x = t.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(img, z.x, z.y, z.l, z.h, 0, 0, W, H);
+  if (!z.net) return t;
+  const m = z.fond.match(/\d+/g).map(Number), o = x.getImageData(0, 0, W, H), d = o.data, N = W * H, vide = new Uint8Array(N), pile = [];
+  const loin = i => Math.max(Math.abs(d[i * 4] - m[0]), Math.abs(d[i * 4 + 1] - m[1]), Math.abs(d[i * 4 + 2] - m[2]));
+  const voir = i => { if (!vide[i] && loin(i) <= 12) { vide[i] = 1; pile.push(i); } };
+  for (let i = 0; i < W; i++) { voir(i); voir(N - 1 - i); } for (let j = 0; j < H; j++) { voir(j * W); voir(j * W + W - 1); }
+  let n = 0; while (pile.length) { const i = pile.pop(), X = i % W; n++; if (X) voir(i - 1); if (X < W - 1) voir(i + 1); if (i >= W) voir(i - W); if (i < N - W) voir(i + W); }
+  if (n > N * .7) return t; // vêtement presque de la couleur du fond : on n'y touche pas
+  for (let i = 0; i < N; i++) if (vide[i]) d[i * 4 + 3] = 0;
+    else if ((i % W && vide[i - 1]) || (i % W < W - 1 && vide[i + 1]) || vide[i - W] || vide[i + W]) d[i * 4 + 3] = Math.min(255, loin(i) * 5); // bord adouci
+  x.putImageData(o, 0, 0); return t;
 }
 async function cadrer(src, c) {
   try {
@@ -774,18 +833,18 @@ function zoneUtile(img, w, h) {
   const f = Math.min(1, 320 / Math.max(w, h)), t = toileDe(w * f, h * f), W = t.width, H = t.height, x = t.getContext("2d", { willReadFrequently: true });
   x.drawImage(img, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, bord = [];
   for (let i = 0; i < W; i++) bord.push(i, (H - 1) * W + i); for (let j = 1; j < H - 1; j++) bord.push(j * W, j * W + W - 1);
-  let fond = null, plein = i => d[i * 4 + 3] > 40;
+  let fond = null, net = false, plein = i => d[i * 4 + 3] > 40;
   if (bord.filter(i => d[i * 4 + 3] < 40).length < bord.length * .2) {
     const m = [0, 1, 2].map(k => bord.map(i => d[i * 4 + k]).sort((a, b) => a - b)[bord.length >> 1]), loin = i => Math.max(...m.map((v, k) => Math.abs(d[i * 4 + k] - v)));
-    if (bord.filter(i => loin(i) <= 12).length < bord.length * .6) return null;
+    const unis = bord.filter(i => loin(i) <= 12).length / bord.length; if (unis < .6) return null; net = unis > .9; // net : fond vraiment uni, pas un mur
     fond = `rgb(${m.join()})`; plein = i => loin(i) > 12;
   }
   const lignes = new Array(H).fill(0), colonnes = new Array(W).fill(0);
   for (let i = 0; i < W * H; i++) if (plein(i)) { lignes[i / W | 0]++; colonnes[i % W]++; }
   const vu = n => n > 1, y0 = lignes.findIndex(vu), y1 = lignes.findLastIndex(vu), x0 = colonnes.findIndex(vu), x1 = colonnes.findLastIndex(vu); // un point isolé ne compte pas
-  if (y0 < 0 || x0 < 0 || (x1 - x0) * (y1 - y0) < W * H * .01) return { x: 0, y: 0, l: w, h, fond };
+  if (y0 < 0 || x0 < 0 || (x1 - x0) * (y1 - y0) < W * H * .01) return { x: 0, y: 0, l: w, h, fond, net };
   const X = Math.max(0, x0 - 1) * w / W, Y = Math.max(0, y0 - 1) * h / H;
-  return { x: X, y: Y, l: Math.min(W, x1 + 2) * w / W - X, h: Math.min(H, y1 + 2) * h / H - Y, fond };
+  return { x: X, y: Y, l: Math.min(W, x1 + 2) * w / W - X, h: Math.min(H, y1 + 2) * h / H - Y, fond, net };
 }
 
 /* ---------- Pages ---------- */
@@ -871,19 +930,20 @@ function pagePieces() {
   if (!PIECES.length) return VIDE;
   const f = etat.filtre, places = ORDRE.filter(p => PIECES.some(v => placeDe(v.type) === p));
   return `<div class="page"><div class="entete"><h1>${PIECES.length} pièce${PIECES.length > 1 ? "s" : ""} dans le vestiaire</h1><button class="plein" data-geste="ajouter">Ajouter une pièce</button></div>${etatEnvoi()}
-  <div class="filtres" role="group" aria-label="Filtrer">${[["tout", "Tout"], ...places.map(p => [p, PLACES[p].nom])].map(([k, n]) => `<button data-geste="filtre" data-k="${k}" aria-pressed="${f === k}">${n}</button>`).join("")}</div>
+  <div class="filtres" role="group" aria-label="Filtrer">${[["tout", "Tout"], ...places.map(p => [p, PLACES[p].nom])].map(([k, n]) => `<button data-geste="filtre" data-k="${k}" aria-pressed="${f === k}">${n}</button>`).join("")}${boutonDouble(PIECES)}</div>
   ${grille(PIECES.filter(v => f === "tout" || placeDe(v.type) === f))}</div>`;
 }
 function pageEnvies() {
   const absentes = l => l.filter(c => !PIECES.some(v => dansPalette([c], v.hex))), a = absentes(PRINCIPALES), b = absentes(SECONDAIRES);
   const l = SOUHAITS;
   return `<div class="page"><div class="entete"><h1>Coups de cœur</h1><button class="plein" data-geste="ajouter" data-souhait="1">Ajouter un coup de cœur</button></div>
-  ${l.length ? `${grille(l)}` : `<p class="intro">Garde ici les vêtements vus sur internet que tu n'as pas achetés. Copie l'image, puis colle-la sur cette page avec Ctrl+V.</p>`}
+  ${l.length ? `${l.some(aDos) ? `<div class="filtres">${boutonDouble(l)}</div>` : ""}${grille(l)}` : `<p class="intro">Garde ici les vêtements vus sur internet que tu n'as pas achetés. Copie l'image, puis colle-la sur cette page avec Ctrl+V.</p>`}
   <section class="manque"><h2>Les couleurs que tu n'as pas encore</h2>
   ${a.length || b.length ? `${nuancier("Principales", a)}${nuancier("Secondaires", b)}` : `<p class="intro">Ton vestiaire contient déjà toutes tes couleurs.</p>`}</section></div>`;
 }
 const nuancier = (titre, l) => l.length ? `<section class="groupe"><h3>${titre}</h3><ul class="nuancier">${l.map(v => `<li ${teinte(v.hex)}>${esc(v.couleur || v.nom)}</li>`).join("")}</ul></section>` : "";
-const carte = v => `<li><button class="piece" data-geste="fiche" data-id="${esc(v.id)}" title="${esc(v.nom)}" aria-label="${esc([v.nom, v.couleur].filter(Boolean).join(", "))}"><span class="vue">${image(v)}</span></button></li>`;
+const carte = v => `<li${etat.double && aDos(v) ? ' class="double"' : ""}><button class="piece" data-geste="fiche" data-id="${esc(v.id)}" title="${esc(v.nom)}" aria-label="${esc([v.nom, v.couleur].filter(Boolean).join(", "))}"><span class="vue">${etat.double && aDos(v) ? imageDuo(v) : image(v)}</span></button></li>`;
+const boutonDouble = l => l.some(aDos) ? `<button class="mode-double" data-geste="double" aria-pressed="${etat.double}">Voir devant et dos</button>` : "";
 function pageCouleurs() {
   const palette = []; PIECES.forEach(v => { if (!palette.some(p => ecart(p.hex, v.hex) < 7)) palette.push(v); });
   palette.sort((a, b) => lab(b.hex)[0] - lab(a.hex)[0]);
@@ -903,9 +963,9 @@ function ouvrirFiche(id) {
   const lien = /^https?:\/\//i.test(v.lien || "") ? `<a href="${esc(v.lien)}" target="_blank" rel="noopener">Voir l'article</a>` : "";
   if (fiche.contains(annonce)) document.body.append(annonce);
   if (formulaire.contains(annonce)) document.body.append(annonce);
-  fiche.innerHTML = `<div class="detail" ${teinte(v.hex)}><div class="vue">${image(v, true)}</div><div class="corps"><div><h2>${esc(v.nom)}</h2><p class="doux">${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
+  fiche.innerHTML = `<div class="detail${aDos(v) ? " double" : ""}" ${teinte(v.hex)}><div class="vue">${aDos(v) ? imageDuo(v) : image(v, true)}</div><div class="corps"><div><h2>${esc(v.nom)}</h2><p class="doux">${esc([v.couleur, v.marque].filter(Boolean).join(", "))}</p></div>
   ${PIECES.length > (v.souhait ? 0 : 1) ? `<p>Va avec ${mariees} ${v.souhait ? "" : "autre"}${!v.souhait && mariees > 1 ? "s" : ""} pièce${mariees > 1 ? "s" : ""} de ton vestiaire.</p>` : ""}${v.souhait ? (rangCouleur(v.hex) && !PIECES.some(x => PALETTE.some(c => dansPalette([c], x.hex) && dansPalette([c], v.hex))) ? "<p>C'est une de tes couleurs, et tu ne l'as pas encore.</p>" : "") : `<p class="doux">Météo : ${(v.meteo || Object.keys(METEO)).map(m => METEO[m].nom.toLowerCase()).join(", ")}</p>`}${v.note ? `<p>${esc(v.note)}</p>` : ""}${lien}
-  <div class="photo-choix"><label class="lien">Changer la photo<input type="file" accept="image/*" data-photo="${esc(v.id)}"></label><button class="lien" data-geste="modifier" data-id="${esc(v.id)}">Modifier</button><button class="lien" data-geste="supprimer" data-id="${esc(v.id)}">Supprimer</button></div>
+  <div class="photo-choix"><label class="lien">Changer la photo<input type="file" accept="image/*" data-photo="${esc(v.id)}"></label><label class="lien">${aDos(v) ? "Changer le dos" : "Ajouter le dos"}<input type="file" accept="image/*" data-photo="${esc(v.id)}" data-face="dos"></label><button class="lien" data-geste="modifier" data-id="${esc(v.id)}">Modifier</button><button class="lien" data-geste="supprimer" data-id="${esc(v.id)}">Supprimer</button></div>
   ${v.souhait ? `<button class="plein" data-geste="achete" data-id="${esc(v.id)}">Je l'ai acheté</button>` : `<button class="plein" data-geste="avec" data-id="${esc(v.id)}">Faire une tenue avec</button>`}<button class="lien" data-geste="fermer">Fermer</button></div></div>`;
   if (!fiche.open) fiche.showModal();
 }
@@ -929,6 +989,7 @@ document.addEventListener("click", e => {
     case "mode": etat.mode = k; ecrire("vestiaire-mode", k); break;
     case "hasard": auHasard(); break;
     case "prendre": { const v = trouver(id), q = placeDe(v.type); if (etat.choix[q]?.id === id) delete etat.choix[q]; else etat.choix[q] = v; break; }
+    case "double": etat.double = !etat.double; ecrire("vestiaire-double", etat.double); break;
     case "vider": etat.choix = {}; break;
     case "nouvelle": if (etat.propositions.length > 1) { etat.rang = (etat.rang + 1) % etat.propositions.length; etat.tenue = { ...etat.propositions[etat.rang] }; } break;
     case "avant": changer(p, -1); break;
@@ -960,7 +1021,7 @@ document.addEventListener("error", e => {
   const v = e.target.dataset?.piece && PIECES.find(x => x.id === e.target.dataset.piece); if (!v) return;
   ratees.add(e.target.getAttribute("src")); const vue = e.target.closest(".vue"); if (vue) vue.innerHTML = image(v);
 }, true);
-document.addEventListener("change", e => { if (e.target.dataset.photo && e.target.files[0]) return changerPhoto(e.target.dataset.photo, e.target.files[0]); if (e.target.id === "couleur") { etat.couleur = e.target.value; afficher("#couleur"); } });
+document.addEventListener("change", e => { if (e.target.dataset.photo && e.target.files[0]) return changerPhoto(e.target.dataset.photo, e.target.files[0], e.target.dataset.face); if (e.target.id === "couleur") { etat.couleur = e.target.value; afficher("#couleur"); } });
 addEventListener("hashchange", () => { afficher(); scrollTo(0, 0); });
 // l'affichage démarre dans compte.js, une fois les pièces chargées
 </script>
@@ -993,6 +1054,7 @@ function rebatir() {
 async function noter(v) { // garde un changement, puis l'envoie si possible
   const r = { ...v, maj: Date.now() }; delete r.publie; delete r.synchro;
   const p = photos.get(r.id); if (p && !r.supprime && !r.annule) r.photoMaj = p.maj = p.maj || r.maj; else delete r.photoMaj;
+  const d = photos.get(cleDos(r.id)); if (d && !r.supprime && !r.annule) r.dosMaj = d.maj = d.maj || r.maj; else delete r.dosMaj;
   locales.set(r.id, r); rebatir();
   try { await enBase("pieces", "readwrite", s => s.put(r, r.id)); return true; } catch { return false; }
 }
@@ -1007,7 +1069,7 @@ async function chargerLocal() {
   // ce qui est arrivé sur le site n'a plus besoin d'être gardé ici
   for (const v of [...locales.values()]) if (v.publie) {
     const site = (window.AJOUTS || []).find(a => a.id === v.id);
-    if (v.supprime ? !site || site.supprime : site && site.maj >= v.maj) { locales.delete(v.id); photos.delete(v.id); enBase("pieces", "readwrite", s => s.delete(v.id)).catch(() => {}); enBase("photos", "readwrite", s => s.delete(v.id)).catch(() => {}); }
+    if (v.supprime ? !site || site.supprime : site && site.maj >= v.maj) { locales.delete(v.id); photos.delete(v.id); enBase("pieces", "readwrite", s => s.delete(v.id)).catch(() => {}); for (const k of [v.id, cleDos(v.id)]) { photos.delete(k); enBase("photos", "readwrite", s => s.delete(k)).catch(() => {}); } }
   }
   rebatir();
   for (const id of [...photos.keys()]) if (!locales.has(id)) { const v = trouver(id); if (v) await noter({ ...v, photoSeule: true }); }
@@ -1048,7 +1110,12 @@ function ouvrirAjout(type = "tshirt", id = null, souhait = false) {
   const t = v ? v.type : type, meteo = v ? v.meteo || Object.keys(METEO) : mets(TYPES[t][1]);
   formulaire.innerHTML = `<form class="ajout" method="dialog" novalidate>
     <h2>${v ? souhait ? "Modifier le coup de cœur" : "Modifier la pièce" : souhait ? "Ajouter un coup de cœur" : "Ajouter une pièce"}</h2>
-    <label class="depot"><span class="vue" id="apercu">${v ? image(v) : ""}</span><span class="lien">${v ? "Changer la photo" : "Choisir une photo"}</span><span class="doux">ou colle une image avec Ctrl+V</span><input type="file" accept="image/*" id="f-photo"></label>
+    <div class="photos">
+      <label class="depot" data-face="devant">Devant<span class="vue" id="apercu">${v ? image(v) : ""}</span><span class="lien">${v ? "Changer" : "Choisir"}</span><input type="file" accept="image/*" id="f-photo" aria-label="Photo de devant"></label>
+      <label class="depot" data-face="dos">Dos<span class="vue" id="apercu-dos">${v && aDos(v) ? imageDos(v) : ""}</span><span class="lien">${v && aDos(v) ? "Changer" : "Choisir"}</span><input type="file" accept="image/*" id="f-dos" aria-label="Photo du dos, facultative"></label>
+      <button class="lien" type="button" data-geste="sans-dos" id="f-sans-dos"${v && aDos(v) ? "" : " hidden"}>Retirer le dos</button>
+      <p class="doux">Le dos est facultatif. Tu peux aussi coller une image avec Ctrl+V.</p>
+    </div>
     <div class="champs">
       <label>Type<select id="f-type">${ORDRE.map(p => `<optgroup label="${PLACES[p].nom}">${PLACES[p].types.map(k => `<option value="${k}"${k === t ? " selected" : ""}>${TYPES[k][0]}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <fieldset><legend>Couleur principale</legend><div class="teintes"><span id="f-teintes"></span><label class="libre"><input type="color" id="f-hex" value="${v ? HEX(v.hex) : "#8c8f92"}"><span>Autre</span></label></div>
@@ -1071,10 +1138,14 @@ function choisirCouleur(hex) {
   formulaire.querySelectorAll("[data-teinte]").forEach(b => b.setAttribute("aria-pressed", b.dataset.teinte === hex));
   $("f-erreur").textContent = "";
 }
-async function photoSaisie(fichier) {
+async function photoSaisie(fichier, face = "devant") {
   const s = saisie, p = await preparerPhoto(fichier); if (!p || s !== saisie) return;
+  if (face === "dos") {
+    s.dos = p; $("apercu-dos").innerHTML = balise(p.origine, ""); $("f-sans-dos").hidden = false;
+    formulaire.querySelector('[data-face="dos"] .lien').textContent = "Changer"; return;
+  }
   s.photo = p; $("apercu").innerHTML = balise(p.origine, "");
-  formulaire.querySelector(".depot .lien").textContent = "Changer la photo";
+  formulaire.querySelector(".depot .lien").textContent = "Changer";
   $("f-teintes").innerHTML = p.teintes.map(h => `<button type="button" data-teinte="${h}" style="background:${h}" aria-label="${nomCouleur(h)}" title="${nomCouleur(h)}"></button>`).join("");
   if (p.teintes[0] && !s.id) choisirCouleur(p.teintes[0]);
 }
@@ -1087,6 +1158,7 @@ async function validerSaisie() {
   delete v.photoSeule; if (saisie.souhait) v.souhait = true; if (!avant) v.cree = Date.now();
   const s = saisie; saisie = null; formulaire.close();
   let ok = true; if (s.photo) ok = await garderPhoto(v.id, s.photo);
+  if (s.dos !== undefined) { ok = await garderPhoto(cleDos(v.id), s.dos) && ok; if (!s.dos) delete v.dos; } // null = dos retiré
   ok = await noter(v) && ok;
   if (!s.id) { etat.filtre = "tout"; if (!s.souhait) { etat.tenue = {}; auHasard(); } }
   afficher(); apresChangement(ok, s.souhait ? s.id ? "Coup de cœur modifié" : "Coup de cœur ajouté" : s.id ? "Pièce modifiée" : "Pièce ajoutée");
@@ -1160,6 +1232,12 @@ async function envoyer(essai = 0) {
         arbre.push({ path: chemin, mode: "100644", type: "blob", sha: (await api(l, "/git/blobs", { content: url.split(",")[1], encoding: "base64" })).sha });
         e.photo = `${chemin}?v=${v.maj}`; delete e.coupeHaut; delete e.photoFiche;
       }
+      const dos = photos.get(cleDos(v.id));
+      if (dos && !v.supprime) {
+        const chemin = `photos/${cleDos(v.id)}.${dos.origine.startsWith("data:image/png") ? "png" : "webp"}`;
+        arbre.push({ path: chemin, mode: "100644", type: "blob", sha: (await api(l, "/git/blobs", { content: dos.origine.split(",")[1], encoding: "base64" })).sha });
+        e.dos = `${chemin}?v=${v.maj}`;
+      }
       liste = liste.filter(x => x.id !== v.id);
       if (!v.supprime || (window.VETEMENTS || []).some(x => x.id === v.id)) liste.push(e);
       faits.push(v);
@@ -1195,13 +1273,14 @@ document.addEventListener("click", async e => {
   if (geste === "achete") { const v = { ...trouver(id) }; delete v.souhait; fiche.close(); const ok = await noter(v); etat.tenue = {}; auHasard(); etat.filtre = "tout"; vers("pieces"); apresChangement(ok, "Bien reçu : la pièce est dans ton vestiaire"); }
   if (geste === "modifier") ouvrirAjout(undefined, id);
   if (geste === "annuler") { saisie = null; formulaire.close(); }
+  if (geste === "sans-dos") { saisie.dos = null; $("apercu-dos").innerHTML = ""; b.hidden = true; formulaire.querySelector('[data-face="dos"] .lien').textContent = "Choisir"; }
   if (geste === "github") ouvrirGithub();
   if (geste === "delier") { try { localStorage.removeItem("vestiaire-github"); } catch { /* déjà absent */ } formulaire.close(); afficher(); dire("Cet appareil n'est plus relié. Pense à supprimer la clé sur GitHub."); }
   if (geste === "publier") { dire("Envoi sur GitHub…"); publier(); }
   if (geste === "supprimer") {
     if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = "Confirmer la suppression"; return; }
     const v = trouver(id), surSite = [...(window.VETEMENTS || []), ...(window.AJOUTS || [])].some(x => x.id === id) || locales.get(id)?.publie || locales.get(id)?.synchro;
-    fiche.close(); await garderPhoto(id, null);
+    fiche.close(); await garderPhoto(id, null); await garderPhoto(cleDos(id), null);
     const ok = surSite ? await noter({ id, nom: v.nom, supprime: true }) : (await oublier(id), true);
     const quoi = v.souhait ? "Coup de cœur supprimé" : "Pièce supprimée"; afficher(); surSite ? apresChangement(ok, quoi) : dire(`${quoi}.`);
   }
@@ -1209,6 +1288,7 @@ document.addEventListener("click", async e => {
 formulaire.addEventListener("submit", e => { e.preventDefault(); e.target.id === "f-github" ? relier() : validerSaisie(); });
 formulaire.addEventListener("change", e => {
   if (e.target.id === "f-photo" && e.target.files[0]) { const f = e.target.files[0]; photoSaisie(f); e.target.value = ""; }
+  if (e.target.id === "f-dos" && e.target.files[0]) { const f = e.target.files[0]; photoSaisie(f, "dos"); e.target.value = ""; }
   if (e.target.name === "meteo") saisie.meteoTouchee = true;
   if (e.target.id === "f-type") {
     $("f-nom").placeholder = TYPES[e.target.value][0];
@@ -1218,9 +1298,13 @@ formulaire.addEventListener("change", e => {
 formulaire.addEventListener("input", e => { if (e.target.id === "f-hex") choisirCouleur(e.target.value); });
 document.addEventListener("paste", e => {
   const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith("image/")); if (!f) return;
-  if (formulaire.open && saisie) { e.preventDefault(); photoSaisie(f); } else if (fiche.open) { e.preventDefault(); changerPhoto(fiche.dataset.id, f); }
+  if (formulaire.open && saisie) { // la case sous la souris, sinon la première case vide
+    e.preventDefault(); const vide = id => !$(id).querySelector("img");
+    photoSaisie(f, formulaire.querySelector(".depot:hover")?.dataset.face || (!vide("apercu") && vide("apercu-dos") ? "dos" : "devant"));
+  } else if (fiche.open) { e.preventDefault(); changerPhoto(fiche.dataset.id, f); }
   else if (!formulaire.open && ["pieces", "envies"].includes(courante())) { e.preventDefault(); ouvrirAjout(undefined, null, courante() === "envies"); photoSaisie(f); }
 });
+self.caches?.delete("vestiaire-detourage-1").catch(() => {}); // fichiers de l'ancien détourage, plus utilisés
 rebatir();
 const chargementLocal = chargerLocal();
 </script>
@@ -1326,16 +1410,20 @@ async function echanger() {
     const loin = new Map((await FB.getDocs(col)).docs.map(d => [d.id, d.data()]));
     for (const [id, r] of loin) { // du compte vers cet appareil
       const l = locales.get(id); if (l && l.maj >= r.maj) continue;
-      if (r.photoMaj && photos.get(id)?.maj !== r.photoMaj) {
-        const p = await FB.getDoc(docPhoto(id)); if (!encoreLa()) return;
-        if (p.exists()) { const v = { origine: p.data().image, sansFond: null, coupe: null, maj: r.photoMaj }; photos.set(id, v); await enBase("photos", "readwrite", s => s.put(v, id)).catch(() => {}); }
-      } else if (!r.photoMaj && photos.has(id)) { photos.delete(id); await enBase("photos", "readwrite", s => s.delete(id)).catch(() => {}); }
+      for (const [k, maj] of [[id, r.photoMaj], [cleDos(id), r.dosMaj]]) { // devant, puis dos
+        if (maj && photos.get(k)?.maj !== maj) {
+          const p = await FB.getDoc(docPhoto(k)); if (!encoreLa()) return;
+          if (p.exists()) { const v = { origine: p.data().image, sansFond: null, coupe: null, maj }; photos.set(k, v); await enBase("photos", "readwrite", s => s.put(v, k)).catch(() => {}); }
+        } else if (!maj && photos.has(k)) { photos.delete(k); await enBase("photos", "readwrite", s => s.delete(k)).catch(() => {}); }
+      }
       if (locales.get(id) !== l) { compte.encore = true; continue; } // modifiée ici entre-temps
       const v = { ...r, synchro: true }; locales.set(id, v); await enBase("pieces", "readwrite", s => s.put(v, id)).catch(() => {}); change = true;
     }
     for (const v of enAttente()) { // de cet appareil vers le compte
       const p = photos.get(v.id), r = loin.get(v.id);
       if (p && v.photoMaj && r?.photoMaj !== v.photoMaj) await FB.setDoc(docPhoto(v.id), { image: await alleger(p.sansFond || p.origine), maj: v.photoMaj });
+      const dos = photos.get(cleDos(v.id));
+      if (dos && v.dosMaj && r?.dosMaj !== v.dosMaj) await FB.setDoc(docPhoto(cleDos(v.id)), { image: await alleger(dos.origine), maj: v.dosMaj });
       const e = JSON.parse(JSON.stringify(v)); delete e.synchro; delete e.publie;
       await FB.setDoc(FB.doc(bd, "utilisateurs", uid, "pieces", v.id), e); if (!encoreLa()) return;
       if (locales.get(v.id) === v) { v.synchro = true; await enBase("pieces", "readwrite", s => s.put(v, v.id)).catch(() => {}); } else compte.encore = true;
